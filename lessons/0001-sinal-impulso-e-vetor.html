@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Da soma de impulsos ao vetor | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+</head>
+<body data-pagina="u1-1">
+<main>
+<p class="de">Unidade 1, lição 1. Prepara a questão 5 da prova.</p>
+<h1>Da soma de impulsos ao vetor</h1>
+<p class="alvo">No fim desta lição você pega uma soma como \(3\delta(k-1) - 2\delta(k+1) + 6\delta(k)\) e escreve o vetor, com o negrito na casa certa.</p>
+
+<h2>O que é um sinal digital</h2>
+<p>Um sinal digital é uma lista de números, um para cada instante inteiro \(k\). Escrevemos \(f(k)\): o valor do sinal \(f\) no instante \(k\). Entre um instante e o seguinte não existe valor, por isso o desenho é feito de hastes separadas <cite>02-ss, p. 4</cite>.</p>
+<figure><div data-sinal='{"v":[2,-1,3,0,4],"o":2,"nome":"f(k)","de":-4,"ate":4}'></div>
+<figcaption>\(f(-2) = 2\), \(f(-1) = -1\), \(f(0) = 3\), \(f(1) = 0\), \(f(2) = 4\). A casa amarela marca a origem, \(k = 0\).</figcaption></figure>
+
+<h2>O vetor e o negrito</h2>
+<p>O mesmo sinal pode ser escrito como um vetor:</p>
+\[f = (2,\; -1,\; \mathbf{3},\; 0,\; 4)\]
+<ul>
+<li>Os valores vêm em ordem crescente de \(k\), da esquerda para a direita.</li>
+<li>O negrito marca a <strong>origem</strong>, \(k = 0\). Ele indica uma posição, e não que aquele número é especial.</li>
+<li>O que não aparece vale zero: \(f(3) = 0\), \(f(-7) = 0\).</li>
+</ul>
+<p>Para ler qualquer vetor, faça a <strong>régua de índices</strong>: escreva 0 sob o negrito, conte 1, 2, 3 para a direita e −1, −2, −3 para a esquerda.</p>
+<div class="rola"><table class="sinal"><tr><th>k</th><th>−2</th><th>−1</th><th class="o">0</th><th>1</th><th>2</th></tr><tr><td>f(k)</td><td>2</td><td>−1</td><td class="o">3</td><td>0</td><td>4</td></tr></table></div>
+<h3>Leia este vetor: \(g = (7,\; \mathbf{-2},\; 5,\; 1)\)</h3>
+<div class="mini" data-r="-2" data-no="A origem é o número em negrito.">\(g(0) =\)</div>
+<div class="mini" data-r="7" data-no="Uma casa à esquerda do negrito.">\(g(-1) =\)</div>
+<div class="mini" data-r="1" data-no="Duas casas à direita do negrito.">\(g(2) =\)</div>
+<div class="mini" data-r="0" data-ok="O vetor acabou em k = 2, e o que não aparece vale zero." data-no="O vetor termina em k = 2. Quanto vale o que não aparece?">\(g(3) =\)</div>
+
+<h2>O impulso</h2>
+<p>O impulso \(\delta\) é o sinal mais simples que existe: vale 1 na origem e 0 no resto. Deslocado, ele vale 1 em outro instante, \(k_0\):</p>
+<div class="formula">\[\delta(k - k_0) = \begin{cases} 1; & k = k_0 \\ 0; & k \neq k_0 \end{cases}\]<p><cite>03-OpSin-d, p. 4</cite></p></div>
+<p>O impulso só vale 1 quando o que está <strong>dentro do parêntese é zero</strong>. Para achar o instante, zere o parêntese:</p>
+\[\delta(k-2):\quad k - 2 = 0 \;\Rightarrow\; k = 2 \qquad\qquad \delta(k+2):\quad k + 2 = 0 \;\Rightarrow\; k = -2\]
+<div class="trio">
+<div data-sinal='{"v":[1],"o":0,"nome":"δ(k)","de":-3,"ate":3,"w":280,"h":170}'></div>
+<div data-sinal='{"v":[0,0,1],"o":0,"nome":"δ(k − 2)","de":-3,"ate":3,"w":280,"h":170}'></div>
+<div data-sinal='{"v":[1,0,0],"o":2,"nome":"δ(k + 2)","de":-3,"ate":3,"w":280,"h":170}'></div>
+</div>
+<div class="cuidado"><p><strong>O sinal engana.</strong> Com menos, o impulso vai para a direita; com mais, vai para a esquerda. É a regra do deslocamento <cite>03-OpSin-d, p. 3</cite>. Na dúvida, não decore: zere o parêntese.</p></div>
+<div class="mini" data-r="5" data-no="Resolva k − 5 = 0.">Em que instante está \(\delta(k-5)\)? \(k =\)</div>
+<div class="mini" data-r="-4" data-no="Resolva k + 4 = 0.">Em que instante está \(\delta(k+4)\)? \(k =\)</div>
+<div class="mini" data-r="0" data-ok="O impulso está em k = −1. Em k = 0 o parêntese vale 1, não 0." data-no="Troque k por 0: fica 3δ(1). O impulso vale 1 só quando o parêntese é zero.">Quanto vale \(3\delta(k+1)\) no instante \(k = 0\)?</div>
+
+<h2>Uma soma de impulsos é uma lista de valores</h2>
+<div class="formula">\[f(k) = \sum_{j=-\infty}^{+\infty} f(j)\,\delta(k - j)\]<p><cite>03-OpSin-d, p. 4</cite></p></div>
+<p>A fórmula diz: para cada instante \(j\), ponha um impulso em \(j\) e multiplique pelo valor do sinal ali. Aqui \(j\) é só o contador da soma.</p>
+<p>Por que isso devolve o próprio sinal? Escolha um instante, por exemplo \(k = 2\). Nele todos os impulsos valem 0, menos o que está em \(j = 2\), que vale 1. Da soma inteira sobra \(f(2) \cdot 1 = f(2)\).</p>
+<p>O uso na prova é este: <strong>o número na frente de \(\delta(k - j)\) é o valor do sinal em \(k = j\)</strong>. O número na frente de \(\delta(k)\) é o valor na origem, ou seja, o negrito.</p>
+
+<h2>Exemplo resolvido</h2>
+<p>Escreva como vetor: \(u(k) = 3\delta(k-1) - 2\delta(k+1) + 6\delta(k) - \delta(k-4) + 5\delta(k-2)\).</p>
+<div data-res='["resImpulsos",[{"c":3,"k0":1},{"c":-2,"k0":-1},{"c":6,"k0":0},{"c":-1,"k0":4},{"c":5,"k0":2}]]'></div>
+
+<h2>O que costuma dar errado</h2>
+<ul>
+<li>Copiar os números na ordem do enunciado. A ordem é a de \(k\).</li>
+<li>Pôr o negrito no primeiro número, ou no número de \(\delta(k-1)\). O negrito é o número de \(\delta(k)\).</li>
+<li>Pular um instante sem impulso. O zero precisa aparecer, senão tudo à direita dele anda uma casa.</li>
+</ul>
+<div class="conferir"><p><strong>Conferência rápida na múltipla escolha.</strong> Primeiro ache o número de \(\delta(k)\) e elimine as alternativas em que o negrito não está nele. Depois confira as pontas: o primeiro número é o do menor \(k\), o último é o do maior \(k\).</p></div>
+
+<h2>Treino</h2>
+<p>Você errou esta questão na prova, então passe pelos três níveis. A meta é acertar três seguidas em cada um.</p>
+<div data-treino="impulsos"></div>
+
+<h2>A questão da prova</h2>
+<p>Resolva no papel, sem consultar a lição, e só depois marque.</p>
+<div data-questao="p1q5"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 02-ss, p. 4 (sinal digital) e 03-OpSin-d, p. 3 e 4 (deslocamento e impulso). São três páginas, vale ler depois do treino.</p>
+<p>Alguma parte não ficou clara? Pergunte para mim no chat, dizendo a lição e o passo.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

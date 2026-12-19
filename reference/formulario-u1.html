@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário da unidade 1 | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+</head>
+<body data-pagina="u1-f">
+<main>
+<p class="de">Unidade 1</p>
+<h1>Formulário da unidade 1</h1>
+<p class="alvo">Tudo o que as cinco questões usam, com a página da apostila. Para imprimir, use Ctrl + P.</p>
+
+<h2>Qual fórmula usar</h2>
+<div class="rola"><table>
+<tr><th>a questão traz</th><th>use</th><th>cuidado</th></tr>
+<tr><td>soma de \(\delta(k \pm \ldots)\), pede o vetor</td><td>número de \(\delta(k-j)\) = valor em \(k=j\)</td><td>negrito é o número de \(\delta(k)\)</td></tr>
+<tr><td>dois vetores com negrito, pede \((u*h)(k)\)</td><td>\(\sum u(n)h(k-n)\), com a régua de índices</td><td>há algo antes do negrito? Não use a soma de 0 a \(k\)</td></tr>
+<tr><td>\(a^k * a^k\), nulos para \(k<0\)</td><td>\((k+1)a^k\)</td><td>só com bases iguais</td></tr>
+<tr><td>\(a^k\,\sen(k\phi)\), pede \(F(z)\)</td><td>tabela_z, linha 8</td><td>α com cosseno, ω com seno, ω no numerador</td></tr>
+<tr><td>\(F(z)\) com \((z-b)^2\), pede \(f(k)\)</td><td>frações parciais de \(F(z)/z\), com \(A\), \(B_0\) e \(B_1\)</td><td>conferir \(f(0)\), \(f(1)\), \(f(2)\) pela divisão</td></tr>
+</table></div>
+
+<h2>Sinais e impulso</h2>
+<div class="rola"><table>
+<tr><th>nome</th><th>definição</th><th>fonte</th></tr>
+<tr><td>degrau</td><td>\(\sigma(k) = 1\) para \(k \ge 0\); \(0\) para \(k < 0\)</td><td style="white-space:nowrap">02-ss, p. 14</td></tr>
+<tr><td>rampa</td><td>\(\rho(k) = k\) para \(k \ge 0\); \(0\) para \(k < 0\)</td><td style="white-space:nowrap">02-ss, p. 15</td></tr>
+<tr><td>exponencial</td><td>\(a^k\) para \(k \ge 0\); \(0\) para \(k < 0\)</td><td style="white-space:nowrap">02-ss, p. 16</td></tr>
+<tr><td>deslocamento</td><td>\(f_n(k) = f(k-n)\): \(n > 0\) vai para a direita, \(n < 0\) para a esquerda</td><td style="white-space:nowrap">03-OpSin-d, p. 3</td></tr>
+<tr><td>impulso</td><td>\(\delta(k-k_0) = 1\) para \(k = k_0\); \(0\) nos outros</td><td style="white-space:nowrap">03-OpSin-d, p. 4</td></tr>
+<tr><td>soma de impulsos</td><td>\(f(k) = \sum_j f(j)\,\delta(k-j)\)</td><td style="white-space:nowrap">03-OpSin-d, p. 4</td></tr>
+</table></div>
+
+<h2>Convolução</h2>
+<div class="rola"><table>
+<tr><th>quando</th><th>fórmula</th><th>fonte</th></tr>
+<tr><td>sempre</td><td>\((u*h)(k) = \sum_{n=-\infty}^{+\infty} u(n)\,h(k-n)\)</td><td style="white-space:nowrap">04-conv_d, p. 4</td></tr>
+<tr><td>\(u\) e \(h\) nulos para \(k<0\)</td><td>\((u*h)(k) = \sum_{n=0}^{k} u(n)\,h(k-n)\)</td><td style="white-space:nowrap">04-conv_d, p. 6</td></tr>
+<tr><td>ordem não importa</td><td>\(u*h = h*u\)</td><td style="white-space:nowrap">04-conv_d, p. 5</td></tr>
+<tr><td>\(a^k * a^k\), \(k \ge 0\)</td><td>\((k+1)\,a^k\)</td><td style="white-space:nowrap">04-conv_d, p. 12</td></tr>
+<tr><td>\(a^k * b^k\), \(a \neq b\), \(k \ge 0\)</td><td>\(\dfrac{a^{k+1}-b^{k+1}}{a-b}\)</td><td style="white-space:nowrap">04-conv_d, p. 12</td></tr>
+<tr><td>com impulso</td><td>\(h * \delta = h\), e \(h * \delta_n = h_n\)</td><td style="white-space:nowrap">04-conv_d, p. 13</td></tr>
+</table></div>
+<p>Índices que contam: se \(h\) vai do índice \(c\) ao \(e\), então \(k - e \le n \le k - c\). Em cada produto os índices somam \(k\).</p>
+
+<h2>Transformada Z</h2>
+<div class="formula">\[F(z) = \sum_{k=0}^{\infty} f(k)\,z^{-k} = f(0) + f(1)z^{-1} + f(2)z^{-2} + \cdots\]<p><cite>06-TZ, p. 1</cite></p></div>
+<div class="rola"><table>
+<tr><th>linha da tabela_z</th><th>f(k)</th><th>F(z)</th></tr>
+<tr><td>1</td><td>\(\delta\)</td><td>\(1\)</td></tr>
+<tr><td>2</td><td>\(1\) ou \(\sigma\)</td><td>\(\dfrac{z}{z-1}\)</td></tr>
+<tr><td>3</td><td>\(k\) ou \(\rho\)</td><td>\(\dfrac{z}{(z-1)^2}\)</td></tr>
+<tr><td>6</td><td>\(a^k\)</td><td>\(\dfrac{z}{z-a}\)</td></tr>
+<tr><td>7</td><td>\(k\,a^k\)</td><td>\(\dfrac{az}{(z-a)^2}\)</td></tr>
+<tr><td>8</td><td>\(a^k\,\sen(k\phi)\)</td><td>\(\dfrac{z\omega}{(z-\alpha)^2+\omega^2}\)</td></tr>
+<tr><td>9</td><td>\(a^k\cos(k\phi)\)</td><td>\(\dfrac{z(z-\alpha)}{(z-\alpha)^2+\omega^2}\)</td></tr>
+</table></div>
+<p>\(\alpha = a\cos\phi\) e \(\omega = a\,\sen\phi\). Na volta, \(a = \sqrt{\alpha^2+\omega^2}\) e \(\phi = \text{arctg}(\omega/\alpha)\) <cite>06-TZ, p. 20</cite>. Se \(\alpha < 0\), some \(\pi\) ao valor da calculadora.</p>
+<div class="rola"><table class="num">
+<tr><th>φ</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th><th>2π/3</th><th>3π/4</th><th>5π/6</th><th>π</th></tr>
+<tr><td>sen φ</td><td>0</td><td>0.500</td><td>0.707</td><td>0.866</td><td>1</td><td>0.866</td><td>0.707</td><td>0.500</td><td>0</td></tr>
+<tr><td>cos φ</td><td>1</td><td>0.866</td><td>0.707</td><td>0.500</td><td>0</td><td>−0.500</td><td>−0.707</td><td>−0.866</td><td>−1</td></tr>
+</table></div>
+
+<h3>Propriedades</h3>
+<div class="rola"><table>
+<tr><th>parte II da tabela_z</th><th>fórmula</th></tr>
+<tr><td>1, combinação linear</td><td>\(\Z[a_1 f + a_2 g] = a_1 F + a_2 G\)</td></tr>
+<tr><td>2, derivada em z</td><td>\(\Z[k f(k)] = -z\,\dfrac{dF(z)}{dz}\)</td></tr>
+<tr><td>4, deslocamento para a direita</td><td>\(\Z[f(k-n)] = z^{-n}F(z)\), com \(f\) nulo para \(k<0\)</td></tr>
+<tr><td>5, deslocamento para a esquerda</td><td>\(\Z[f(k+n)] = z^n\Big[F(z) - \sum_{j=0}^{n-1} f(j)z^{-j}\Big]\)</td></tr>
+<tr><td>6, escalonamento em z</td><td>\(\Z[a^k f(k)] = F(z/a)\)</td></tr>
+<tr><td>8, convolução</td><td>\(\Z[f*g] = F \cdot G\), com \(f\) e \(g\) nulos para \(k<0\)</td></tr>
+</table></div>
+<p><small>As propriedades 2, 4, 5, 6 e 8 só aparecem no complemento e na unidade 2. Na apostila 06-TZ, p. 10, o deslocamento para a esquerda está com \(z^{-n}\); o certo é \(z^n\), como na tabela.</small></p>
+
+<h2>Z inversa por frações parciais</h2>
+<ol>
+<li>Divida por \(z\): \(\frac{F(z)}{z} = \frac{N(z)}{D(z)}\) <cite>06-TZ, p. 15</cite>.</li>
+<li>Escreva a forma. Raiz simples dá uma fração; raiz dupla dá duas.</li>
+<li>Calcule os coeficientes:
+<div class="formula">\[\text{raiz simples } z_1:\quad A = (z-z_1)\frac{N(z)}{D(z)}\Big|_{z=z_1}\]\[\text{raiz dupla } b:\quad B_0 = (z-b)^2\frac{N(z)}{D(z)}\Big|_{z=b} \qquad B_1 = \frac{d}{dz}\left[(z-b)^2\frac{N(z)}{D(z)}\right]_{z=b}\]<p><cite>06-TZ, p. 16 e 17</cite></p></div></li>
+<li>Multiplique por \(z\) e use a tabela. O quadrado com raiz \(b \neq 1\): \(\frac{z}{(z-b)^2} \leftrightarrow \frac{1}{b}\,k\,b^k\) <cite>tabela_z, linha 7</cite>.</li>
+<li>Confira \(f(0)\), \(f(1)\) e \(f(2)\) dividindo \(N\) por \(D\) da \(F(z)\) original <cite>06-TZ, p. 13 e 14</cite>.</li>
+</ol>
+<p>Regra do quociente: \(\left(\frac{p}{q}\right)' = \frac{p'q - pq'}{q^2}\), usada em <cite>06-TZ, p. 24</cite>.</p>
+
+<h2>Notação da disciplina</h2>
+<div class="rola"><table>
+<tr><th>símbolo</th><th>significado</th></tr>
+<tr><td>\(k\)</td><td>tempo discreto, sempre inteiro</td></tr>
+<tr><td>\(\delta,\ \sigma,\ \rho\)</td><td>impulso, degrau, rampa</td></tr>
+<tr><td>\(f_n\)</td><td>\(f\) deslocado: \(f_n(k) = f(k-n)\). Assim, \(y_{-1}(k) = y(k+1)\)</td></tr>
+<tr><td>\(j\)</td><td>\(j^2 = -1\). Dentro de um somatório pode ser só o contador</td></tr>
+<tr><td>\(\sen\)</td><td>seno. Nas questões aparece como sin</td></tr>
+<tr><td>negrito no vetor</td><td>valor na origem, \(k = 0\)</td></tr>
+</table></div>
+<div class="rodape"><div class="vizinhas"></div></div>
+</main>
+</body>
+</html>

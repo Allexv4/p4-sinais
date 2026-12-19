@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Z inversa por frações parciais | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+</head>
+<body data-pagina="u1-5">
+<main>
+<p class="de">Unidade 1, lição 5. Primeira metade do caminho para a questão 3 da prova.</p>
+<h1>Z inversa por frações parciais</h1>
+<p class="alvo">No fim desta lição você parte de uma fração em \(z\), com raízes diferentes, e chega em \(f(k)\). A raiz repetida, que é a da prova, fica para a lição 6.</p>
+
+<h2>Aquecimento</h2>
+<p>Da lição 4, lendo a tabela ao contrário:</p>
+<div class="mini" data-r="125" data-ok="É 5ᵏ, linha 6 com a = 5, e 5³ = 125." data-no="z/(z − a) vem de aᵏ. Aqui a = 5.">Se \(F(z) = \dfrac{z}{z-5}\), quanto vale \(f(3)\)?</div>
+<div class="mini" data-r="8" data-ok="Linha 3: z/(z − 1)² vem de k. Com o 2 na frente, f(k) = 2k." data-no="z/(z − 1)² é a linha 3, que vem de k.">Se \(F(z) = \dfrac{2z}{(z-1)^2}\), quanto vale \(f(4)\)?</div>
+
+<h2>O problema</h2>
+<p>Agora a questão dá \(F(z)\) e pede \(f(k)\). Se a fração estivesse na tabela, bastaria ler da direita para a esquerda. Só que uma fração como</p>
+\[F(z) = \frac{2z^2}{(z-1)(z-3)}\]
+<p>não está lá. O método das <strong>frações parciais</strong> quebra a fração em uma soma de pedaços que estão na tabela <cite>06-TZ, p. 15</cite>.</p>
+
+<h2>Por que dividir por z antes</h2>
+<p>Os pedaços que saem das frações parciais têm a forma \(\frac{A}{z-a}\), com um número em cima. Mas a linha 6 da tabela é \(\frac{z}{z-a}\), com \(z\) em cima. Por isso decompomos \(\frac{F(z)}{z}\) e, no fim, multiplicamos tudo por \(z\):</p>
+\[\frac{F(z)}{z} = \frac{A}{z - a} \quad\Rightarrow\quad F(z) = A\,\frac{z}{z-a} \quad\Rightarrow\quad f(k) = A\,a^k\]
+
+<h2>A fórmula dos coeficientes</h2>
+<p>Quando as raízes do denominador são todas diferentes, cada raiz \(z_i\) gera uma fração:</p>
+<div class="formula">\[\frac{F(z)}{z} = \frac{N(z)}{D(z)} = \frac{A_1}{z-z_1} + \frac{A_2}{z-z_2} + \cdots \qquad A_i = (z-z_i)\cdot\frac{N(z)}{D(z)}\Big|_{z=z_i}\]<p><cite>06-TZ, p. 16</cite></p></div>
+<p>Na prática: <strong>cubra o fator da raiz no denominador e troque \(z\) pela raiz no que sobrou.</strong></p>
+<p>Por que isso isola o coeficiente? Multiplicando os dois lados por \((z - z_1)\), o \(A_1\) fica sozinho e a outra fração vira \((z-z_1)\frac{A_2}{z-z_2}\). Em \(z = z_1\) esse termo é zero, e sobra só o \(A_1\).</p>
+
+<h2>Exemplo resolvido</h2>
+<p>Obtenha \(f(k)\) para \(F(z) = \dfrac{2z^2}{(z-1)(z-3)}\).</p>
+<div data-res='["resFracoes",{"c":2,"m":2,"r":[1,3]}]'></div>
+
+<h2>A conferência pela divisão</h2>
+<p>O passo 6 merece atenção, porque ele funciona em qualquer questão de Z inversa. Como \(F(z) = f(0) + f(1)z^{-1} + f(2)z^{-2} + \cdots\), dividir o numerador pelo denominador entrega \(f(0)\), \(f(1)\), \(f(2)\) sem usar frações parciais <cite>06-TZ, p. 13 e 14</cite>.</p>
+<ul>
+<li>\(f(0)\) sai de graça. Se o grau de cima é igual ao de baixo, \(f(0)\) é o coeficiente de cima dividido pelo de baixo. Se o grau de cima é menor, \(f(0) = 0\).</li>
+<li>\(f(1)\) e \(f(2)\) pedem um ou dois passos de divisão.</li>
+</ul>
+<p>Na múltipla escolha, ponha \(k = 0, 1, 2\) nas alternativas e compare. Muitas vezes isso basta para achar a certa.</p>
+<div class="mini" data-r="5" data-ok="5z²/z² = 5." data-no="Os graus são iguais: divida 5z² por z².">Em \(F(z) = \dfrac{5z^2}{(z-2)(z+1)}\), quanto vale \(f(0)\)?</div>
+<div class="mini" data-r="0" data-ok="Grau 1 em cima e 2 embaixo: a divisão começa em z⁻¹." data-no="O grau de cima é 1 e o de baixo é 2. Existe termo sem z na divisão?">E em \(F(z) = \dfrac{3z}{(z-2)(z+1)}\)?</div>
+
+<h2>Treino</h2>
+<p>Nesta lição, fique no primeiro nível, raízes distintas. Os outros dois são da lição 6.</p>
+<div data-treino="fracoes"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 06-TZ, p. 13 a 17, e o exemplo com 0.9 e 1 nas p. 22 e 23.</p>
+<p>Se algum sinal insistir em sair trocado, me mande a conta no chat.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>
