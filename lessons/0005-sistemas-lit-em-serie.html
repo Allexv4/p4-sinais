@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas LIT em série | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u2-1">
+<main>
+<p class="de">Unidade 2, lição 5. Prova 2, questão 1.</p>
+<h1>Sistemas LIT em série</h1>
+<p class="alvo">No fim desta lição você sabe o que é a resposta ao impulso e junta dois blocos em série em um só, mesmo quando um deles vale para todo \(k\).</p>
+
+<h2>Aquecimento</h2>
+<p>Da lição 1, com \(h = (\mathbf{4}, -1, 2)\):</p>
+<div class="mini" data-r="2" data-ok="(δ ∗ h)(2) = δ(0)h(2) = h(2). Convolver com o impulso devolve o próprio h." data-no="Na soma, δ(n) só vale 1 em n = 0. Sobra h(2).">\((\delta * h)(2) =\)</div>
+
+<h2>O que é um sistema</h2>
+<p>Um sistema recebe um sinal \(u\), a entrada, e devolve um sinal \(y\), a saída <cite>08-Sistemas-digital, p. 1</cite>. Os da prova são feitos de três peças <cite>p. 2</cite>:</p>
+<div class="trio">
+<div><div data-diagrama='{"tipo":"ganho"}'></div><p><strong>Ganho.</strong> Multiplica por um número: \(y(k) = K\,u(k)\).</p></div>
+<div><div data-diagrama='{"tipo":"somador"}'></div><p><strong>Somador.</strong> Soma o que chega: \(y(k) = u_1(k) + u_2(k)\).</p></div>
+<div><div data-diagrama='{"tipo":"atraso"}'></div><p><strong>Delay.</strong> Segura o valor por um instante: \(y(k) = u(k-1)\).</p></div>
+</div>
+<div class="mini" data-r="4" data-ok="Em k = 2 sai o que entrou em k = 1." data-no="A saída em k = 2 é u(2 − 1) = u(1).">A entrada \(u = (\mathbf{1}, 4, 9)\) passa por um delay. Quanto vale a saída em \(k = 2\)?</div>
+
+<h2>O que quer dizer LIT</h2>
+<ul>
+<li><strong>Linear</strong>: se a entrada dobra, a saída dobra; se você soma duas entradas, as saídas se somam <cite>08-Sistemas-digital, p. 6</cite>.</li>
+<li><strong>Invariante no tempo</strong>: se a entrada atrasa 3 instantes, a saída é a mesma, 3 instantes depois <cite>08-Sistemas-digital, p. 7</cite>.</li>
+</ul>
+<p>Ganhos, somadores e delays têm as duas propriedades, e tudo que se monta com eles também.</p>
+
+<h2>A resposta ao impulso</h2>
+<p>Chame de \(h\) a saída quando a entrada é um impulso, \(u = \delta\). Saber \(h\) é saber tudo sobre o sistema, e o motivo cabe em três linhas:</p>
+<ol>
+<li>Toda entrada é uma soma de impulsos: \(u(k) = \sum_n u(n)\,\delta(k-n)\) (lição 1).</li>
+<li>Cada impulso \(\delta(k-n)\) sai como \(h(k-n)\), porque o sistema é invariante no tempo.</li>
+<li>Os multiplicadores \(u(n)\) e a soma passam direto, porque o sistema é linear.</li>
+</ol>
+<div class="formula">\[y(k) = \sum_{n=-\infty}^{+\infty} u(n)\,h(k-n) = (u * h)(k)\]<p><cite>08-Sistemas-digital, p. 11 a 13</cite></p></div>
+<p>Por isso a unidade 1 começou pela convolução: ela é a conta que um sistema LIT faz.</p>
+<div class="mini" data-r="-3" data-ok="y(1) = 3·h(1) = 3·(−1)." data-no="A saída é 3h(k). Quanto vale h(1)?">Um sistema tem \(h = (\mathbf{2}, -1)\), e a entrada é \(u(k) = 3\delta(k)\). Quanto vale \(y(1)\)?</div>
+
+<h2>Dois blocos em série</h2>
+<figure><div data-diagrama='{"tipo":"serie"}'></div></figure>
+<p>A saída do primeiro bloco é \(u * h_1\), e ela é a entrada do segundo. Então \(y = (u * h_1) * h_2 = u * (h_1 * h_2)\). Comparando com \(y = u * h\):</p>
+<div class="formula">\[\text{série ou cascata:}\quad h = h_1 * h_2 \qquad\qquad \text{paralelo:}\quad h = h_1 + h_2\]<p><cite>08-Sistemas-digital, p. 16 e 17</cite></p></div>
+<p>Em paralelo os dois blocos recebem a mesma entrada e as saídas são somadas. Na prova caiu série.</p>
+
+<h2>A armadilha: "para todo k"</h2>
+<p>Os limites da soma dependem de onde cada sinal é zero. Leia o domínio antes de escolher a fórmula:</p>
+<div class="rola"><table>
+<tr><th>domínio</th><th>limites do n</th><th>o que sai</th></tr>
+<tr><td>os dois nulos para \(k < 0\)</td><td>0 até \(k\)</td><td>as fórmulas da lição 2, só para \(k \ge 0\)</td></tr>
+<tr><td>um vale para <strong>todo k</strong>, o outro é nulo para \(k < 0\)</td><td>0 até \(\infty\)</td><td>um número vezes a exponencial que vale para todo \(k\)</td></tr>
+</table></div>
+<p>No segundo caso a soma nunca para, porque um dos sinais nunca é zero. Ela vira uma <strong>série geométrica infinita</strong>:</p>
+<div class="formula">\[\sum_{n=0}^{\infty} q^n = 1 + q + q^2 + q^3 + \cdots = \frac{1}{1-q}, \qquad |q| < 1\]<p><cite>06-TZ, p. 2</cite></p></div>
+<p>Com \(q = 0.5\): \(1 + 0.5 + 0.25 + 0.125 + \cdots\) vai chegando em 2, e \(\frac{1}{1-0.5} = 2\). Se \(|q| \ge 1\) os termos não diminuem e a soma não existe.</p>
+<div class="mini" data-r="1.25" data-ok="1/(1 − 0.2) = 1/0.8 = 1.25." data-no="Faça 1 dividido por (1 − 0.2).">Quanto dá \(1 + 0.2 + 0.2^2 + 0.2^3 + \cdots\)?</div>
+<div class="mini" data-r="0.4" data-ok="A base do sinal que vale para todo k fica embaixo." data-no="Na soma aparece 2ⁿ·5⁻ⁿ = (2/5)ⁿ.">Em \(\sum_{n=0}^{\infty} (2)^n (5)^{k-n}\), tirando \((5)^k\) da soma, qual é a razão \(q\)?</div>
+
+<h2>Exemplo resolvido</h2>
+<p>Dois sistemas em série: \(h_1(k) = (5)^k\) para todo \(k\), e \(h_2(k) = (2)^k\) para \(k \ge 0\), zero para \(k < 0\). Obtenha \(h(k)\).</p>
+<div data-res='["resSerie",{"a":5,"b":2}]'></div>
+
+<h2>O que costuma dar errado</h2>
+<ul>
+<li>Escrever "para \(k \ge 0\)" por hábito. Se um dos sinais vale para todo \(k\), o resultado também vale.</li>
+<li>Ficar com a base errada. Sai da soma a base de quem tem o expoente \(k-n\), que é o sinal que vale para todo \(k\).</li>
+<li>Inverter a razão. Se \(|q|\) deu maior que 1, ela está de cabeça para baixo.</li>
+<li>Parar em \(1 - q\) e esquecer de inverter.</li>
+</ul>
+
+<h2>Treino</h2>
+<div data-treino="serie"></div>
+<h2>A questão da prova</h2>
+<p>Resolva no papel, e só depois marque.</p>
+<div data-questao="p2q1"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 08-Sistemas-digital, p. 1 a 3, 6 a 8 e 11 a 17, e 04-conv_d, p. 16, que é a conta da exponencial para todo \(k\). Para ver por que uma soma infinita pode dar um número, há um texto curto de Martha Monteiro, do IME-USP: <a href="https://www.ime.usp.br/~martha/somas-infinitas.pdf">É possível somar infinitas parcelas?</a></p>
+<p>Alguma parte não ficou clara? Pergunte no chat, dizendo a lição e o passo.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impulso, vetor e convolução | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u1-1">
+<main>
+<p class="de">Unidade 1, lição 1. Prova 1, questões 5 e 2.</p>
+<h1>Impulso, vetor e convolução</h1>
+<p class="alvo">No fim desta lição você escreve uma soma de impulsos como vetor e calcula \((u * h)(k)\) em um ponto, com a origem em qualquer lugar.</p>
+<p>É a base da unidade 2. Lá, a saída de um sistema é sempre \(y = u * h\), e \(h\) é a resposta a um impulso.</p>
+
+<h2>O vetor e o negrito</h2>
+<p>Um sinal digital tem um valor para cada instante inteiro \(k\) <cite>02-ss, p. 4</cite>. No vetor, os valores vêm em ordem de \(k\), o negrito marca a <strong>origem</strong>, \(k = 0\), e o que não aparece vale zero.</p>
+\[f = (2,\; -1,\; \mathbf{3},\; 0,\; 4)\]
+<p>Para ler, faça a <strong>régua de índices</strong>: 0 sob o negrito, 1, 2, 3 para a direita, −1, −2, −3 para a esquerda.</p>
+<div class="rola"><table class="sinal"><tr><th>k</th><th>−2</th><th>−1</th><th class="o">0</th><th>1</th><th>2</th></tr><tr><td>f(k)</td><td>2</td><td>−1</td><td class="o">3</td><td>0</td><td>4</td></tr></table></div>
+<p>Leia \(g = (7,\; \mathbf{-2},\; 5,\; 1)\):</p>
+<div class="mini" data-r="7" data-no="Uma casa à esquerda do negrito.">\(g(-1) =\)</div>
+<div class="mini" data-r="0" data-ok="O vetor acabou em k = 2, e o que não aparece vale zero." data-no="O vetor termina em k = 2. Quanto vale o que não aparece?">\(g(3) =\)</div>
+
+<h2>O impulso</h2>
+<div class="formula">\[\delta(k - k_0) = \begin{cases} 1; & k = k_0 \\ 0; & k \neq k_0 \end{cases}\]<p><cite>03-OpSin-d, p. 4</cite></p></div>
+<p>O impulso só vale 1 quando o que está <strong>dentro do parêntese é zero</strong>. Para achar o instante, zere o parêntese: \(\delta(k-2)\) fica em \(k = 2\), à direita, e \(\delta(k+2)\) fica em \(k = -2\), à esquerda.</p>
+<div class="trio">
+<div data-sinal='{"v":[1],"o":0,"nome":"δ(k)","de":-3,"ate":3,"w":280,"h":170}'></div>
+<div data-sinal='{"v":[0,0,1],"o":0,"nome":"δ(k − 2)","de":-3,"ate":3,"w":280,"h":170}'></div>
+<div data-sinal='{"v":[1,0,0],"o":2,"nome":"δ(k + 2)","de":-3,"ate":3,"w":280,"h":170}'></div>
+</div>
+<div class="mini" data-r="-4" data-no="Resolva k + 4 = 0.">Em que instante está \(\delta(k+4)\)? \(k =\)</div>
+<p>Todo sinal é uma soma de impulsos, cada um multiplicado por um valor:</p>
+<div class="formula">\[f(k) = \sum_{j=-\infty}^{+\infty} f(j)\,\delta(k - j)\]<p><cite>03-OpSin-d, p. 4</cite></p></div>
+<p>Em cada instante só um dos impulsos vale 1, e é o número dele que sobra. Por isso <strong>o número na frente de \(\delta(k-j)\) é o valor do sinal em \(k = j\)</strong>, e o número na frente de \(\delta(k)\) é o negrito.</p>
+
+<h3>Exemplo resolvido</h3>
+<p>Escreva como vetor: \(u(k) = 3\delta(k-1) - 2\delta(k+1) + 6\delta(k) - \delta(k-4) + 5\delta(k-2)\).</p>
+<div data-res='["resImpulsos",[{"c":3,"k0":1},{"c":-2,"k0":-1},{"c":6,"k0":0},{"c":-1,"k0":4},{"c":5,"k0":2}]]'></div>
+<h3>Treino</h3>
+<p>Você errou esta questão na prova. A meta é acertar três seguidas em cada nível.</p>
+<div data-treino="impulsos"></div>
+<h3>A questão da prova</h3>
+<p>Resolva no papel, sem consultar a lição, e só depois marque.</p>
+<div data-questao="p1q5"></div>
+
+<h2 id="convolucao">A convolução em um ponto</h2>
+<div class="formula">\[(u * h)(k) = \sum_{n=-\infty}^{+\infty} u(n)\,h(k - n)\]<p><cite>04-conv_d, p. 4</cite></p></div>
+<ul>
+<li>\(k\) é o ponto pedido. Fica fixo durante a conta toda.</li>
+<li>\(n\) é o contador. Passa pelos índices de \(u\).</li>
+<li>\(k - n\) é o índice que você procura em \(h\). Os índices de \(u\) e de \(h\) sempre somam \(k\).</li>
+</ul>
+<p>Quando \(n\) cresce, \(k-n\) diminui, e por isso \(h\) aparece invertido embaixo de \(u\). Mude \(k\) e veja o \(h\) invertido deslizar <cite>04-conv_d, p. 18 e 19</cite>. Aqui \(u = (2, \mathbf{-1}, 3, 0, 4)\) e \(h = (1, \mathbf{5}, -2, 6)\).</p>
+<div class="painel" data-fita='{"u":[2,-1,3,0,4],"ou":1,"h":[1,5,-2,6],"oh":1,"k":-2}'></div>
+
+<h3>De onde até onde vai o n</h3>
+<div class="rola"><table>
+<tr><th>situação</th><th>soma que vale</th><th>fonte</th></tr>
+<tr><td>\(u\) e \(h\) nulos antes da origem</td><td>\(\displaystyle\sum_{n=0}^{k} u(n)\,h(k-n)\)</td><td>04-conv_d, p. 6</td></tr>
+<tr><td>algum valor antes de um dos negritos</td><td>\(\displaystyle\sum_{n=-\infty}^{+\infty} u(n)\,h(k-n)\)</td><td>04-conv_d, p. 4</td></tr>
+</table></div>
+<div class="cuidado"><p><strong>Antes de escolher a fórmula, olhe à esquerda dos dois negritos.</strong> Na fita acima, em \(k = 2\), a soma curta dá \(-6 - 6 + 0 = -12\). O certo é \(-8\): faltou o produto com \(n = 3\), que usa \(h(-1)\).</p></div>
+
+<h3>Exemplo resolvido</h3>
+<p>Com \(u = (2, \mathbf{-1}, 3, 0, 4)\) e \(h = (1, \mathbf{5}, -2, 6)\), calcule \((u * h)(2)\).</p>
+<div data-res='["resConv",[2,-1,3,0,4],1,[1,5,-2,6],1,2]'></div>
+<h3>Treino</h3>
+<p>Você também errou esta na prova. Comece pela tabela guiada, que corrige casa por casa.</p>
+<div data-treino="conv"></div>
+<h3>A questão da prova</h3>
+<div data-questao="p1q2"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 03-OpSin-d, p. 3 e 4 (deslocamento e impulso) e 04-conv_d, p. 1 a 6 e 18 a 20 (convolução). O vídeo <a href="https://www.3blue1brown.com/lessons/convolutions">But what is a convolution?</a>, do 3Blue1Brown, mostra a lista invertida deslizando (em inglês, com legendas).</p>
+<p>Travou em algum produto? Me mande a sua tabela no chat e eu aponto a linha.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

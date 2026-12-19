@@ -1,4 +1,4 @@
-/* Desenhos: sinal digital em hastes, fita da convolução e plano complexo (α, ω). */
+/* Desenhos: sinal digital em hastes, fita da convolução, plano complexo (α, ω), diagramas de blocos e painel da ED1. */
 (function (g) {
   'use strict';
   const COR = { azul: '#2456c9', verm: '#c8372d' };
@@ -83,9 +83,57 @@
     r.oninput = pinta; sel.onchange = pinta; pinta();
   }
 
-  g.Figuras = { iniciar() {
-    document.querySelectorAll('[data-sinal]').forEach(sinal);
-    document.querySelectorAll('[data-fita]').forEach(fita);
-    document.querySelectorAll('[data-plano]').forEach(plano);
-  } };
+  /* Diagramas de blocos: <div data-diagrama='{"tipo":"delay","a":"a","b0":"b0","b1":"b1","fios":true}'></div>
+     tipos: serie, ganho, somador, atraso e delay (o da prova 2, Q3). b0 sai depois do D, b1 sai antes. esp = espelhado. */
+  const T = '#1a2330', VERDE = '#1d7a46';
+  const rot = x => (typeof x === 'number' ? fmt(x) : String(x)), sub = x => rot(x).replace(/^([a-z])(\d)$/, '$1<tspan dy="5" font-size="13">$2</tspan>');
+  const txt = (x, y, s, o) => { const c = Object.assign({ a: 'middle', f: 18, w: 600, c: T }, o); return `<text x="${x}" y="${y}" font-size="${c.f}" font-weight="${c.w}" text-anchor="${c.a}" fill="${c.c}">${sub(s)}</text>`; };
+  function diagrama(el) {
+    const c = JSON.parse(el.dataset.diagrama), W = c.tipo === 'delay' ? 640 : c.tipo === 'serie' ? 560 : 240, H = c.tipo === 'delay' ? 330 : c.tipo === 'serie' ? 96 : 110;
+    const X = x => (c.esp ? W - x : x), dir = s => (c.esp ? { d: 'e', e: 'd' }[s] || s : s);
+    const fio = (...p) => `<polyline points="${p.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="none" stroke="${T}" stroke-width="2"/>`;
+    const seta = (x, y, s) => { const q = { d: [-11, -5, -11, 5], e: [11, -5, 11, 5], c: [-5, 11, 5, 11], b: [-5, -11, 5, -11] }[dir(s)], z = X(x); return `<polygon points="${z},${y} ${z + q[0]},${y + q[1]} ${z + q[2]},${y + q[3]}" fill="${T}"/>`; };
+    const caixa = (x, y, s, w = 64) => `<rect x="${X(x) - w / 2}" y="${y - 24}" width="${w}" height="48" rx="4" fill="#fff" stroke="${T}" stroke-width="2"/>` + txt(X(x), y + 6, s);
+    const mais = (x, y) => `<circle cx="${X(x)}" cy="${y}" r="14" fill="#fff" stroke="${T}" stroke-width="2"/><path d="M${X(x) - 7} ${y}h14M${X(x)} ${y - 7}v14" stroke="${T}" stroke-width="2"/>`;
+    const no = (x, y) => `<circle cx="${X(x)}" cy="${y}" r="4" fill="${T}"/>`;
+    const tri = (x, y, s) => { const z = X(x), q = { c: `${z - 23},${y + 20} ${z + 23},${y + 20} ${z},${y - 22}`, e: `${z + 20},${y - 23} ${z + 20},${y + 23} ${z - 22},${y}`, d: `${z - 20},${y - 23} ${z - 20},${y + 23} ${z + 22},${y}` }[dir(s)]; return `<polygon points="${q}" fill="#fff" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`; };
+    const U = { c: COR.azul }; let s = '', diz = '';
+    if (c.tipo === 'serie') {
+      s = txt(30, 54, 'u', U) + fio([48, 48], [128, 48]) + seta(128, 48, 'd') + caixa(170, 48, 'h1', 84) + fio([212, 48], [308, 48]) + seta(308, 48, 'd') + caixa(350, 48, 'h2', 84) + fio([392, 48], [488, 48]) + seta(488, 48, 'd') + txt(510, 54, 'y');
+      diz = 'A entrada u passa pelo bloco h1 e depois pelo bloco h2, e sai y.';
+    } else if (c.tipo === 'ganho') { s = txt(26, 60, 'u', U) + fio([44, 54], [98, 54]) + tri(120, 54, 'd') + txt(116, 24, 'K') + fio([142, 54], [194, 54]) + seta(194, 54, 'd') + txt(214, 60, 'y'); diz = 'Ganho K'; }
+    else if (c.tipo === 'somador') { s = txt(26, 60, 'u1', U) + fio([44, 54], [106, 54]) + seta(106, 54, 'd') + mais(120, 54) + txt(120, 104, 'u2', U) + fio([120, 90], [120, 69]) + seta(120, 69, 'c') + fio([134, 54], [194, 54]) + seta(194, 54, 'd') + txt(214, 60, 'y'); diz = 'Somador de u1 e u2'; }
+    else if (c.tipo === 'atraso') { s = txt(26, 60, 'u', U) + fio([44, 54], [92, 54]) + seta(92, 54, 'd') + caixa(120, 54, 'D', 54) + fio([147, 54], [194, 54]) + seta(194, 54, 'd') + txt(214, 60, 'y'); diz = 'Delay'; }
+    else {
+      const t0 = c.b0 !== undefined, t1 = c.b1 !== undefined, lado = (x, d, a) => ({ x: X(x) + (c.esp ? -d : d), a: (d > 0) !== !!c.esp ? 'start' : 'end' });
+      const g0 = lado(430, 32), g1 = lado(225, -32);
+      s = txt(X(28), 196, 'u', U) + fio([46, 190], [116, 190]) + seta(116, 190, 'd') + fio([144, 190], [290, 190]) + seta(290, 190, 'd') + fio([350, 190], [430, 190]);
+      s += (t1 ? fio([225, 190], [225, 50], [t0 ? 416 : 590, 50]) + tri(225, 122, 'c') + txt(g1.x, 130, rot(c.b1), { a: g1.a }) + no(225, 190) + (t0 ? seta(416, 50, 'd') : '') : '');
+      s += (t0 ? fio([430, 190], [430, t1 ? 64 : 50], ...(t1 ? [] : [[590, 50]])) + tri(430, 122, 'c') + txt(g0.x, 130, rot(c.b0), { a: g0.a }) + (t1 ? seta(430, 64, 'c') + mais(430, 50) + fio([444, 50], [590, 50]) : '') : '');
+      s += seta(590, 50, 'd') + txt(X(612), 56, 'y') + fio([430, 190], [430, 285], [130, 285], [130, 204]) + (t0 ? no(430, 190) : '') + tri(290, 285, 'e') + txt(X(290), 325, rot(c.a)) + seta(130, 204, 'c') + mais(130, 190) + caixa(320, 190, 'D', 60);
+      if (c.fios) s += txt(X(257), 176, 'x(k+1)', { c: VERDE, f: 16 }) + txt(X(388), 176, 'x(k)', { c: VERDE, f: 16 });
+      diz = `A entrada u chega a um somador. A saída do somador entra em um delay D. A saída do D volta ao somador pelo ganho ${rot(c.a)}.` + (t1 ? ` Antes do D sai um fio com o ganho ${rot(c.b1)}.` : '') + (t0 ? ` Depois do D sai um fio com o ganho ${rot(c.b0)}.` : '') + (t0 && t1 ? ' Os dois são somados e formam y.' : ' Esse fio é a saída y.');
+    }
+    el.innerHTML = `<svg viewBox="0 ${c.tipo === 'delay' ? 26 : 0} ${W} ${c.tipo === 'delay' ? H - 26 : H}" role="img" aria-label="${diz}" font-family="Inter V, sans-serif" style="max-width:${W}px">${s}</svg>`;
+  }
+
+  /* <div data-ed1></div>: y(k+1) = a y(k) + u(k), com a, y(0) e a entrada à escolha */
+  function painelED1(el) {
+    const ops = (v, s) => v.map(x => `<option value="${x}"${x === s ? ' selected' : ''}>${fmt(x)}</option>`).join('');
+    el.innerHTML = `<div class="acoes"><label>a = <select data-e="a">${ops([2, 1, 0.5, -0.5, -1, -2], 0.5)}</select></label><label>y(0) = <select data-e="y">${ops([0, 1, 2, 4, 8], 8)}</select></label>` +
+      '<label>entrada <select data-e="u"><option value="0">desligada</option><option value="d">impulso δ(k)</option><option value="1">degrau, u(k) = 1</option></select></label></div><div data-e="g"></div><div class="conta" data-e="c" aria-live="polite"></div>';
+    const e = n => el.querySelector(`[data-e=${n}]`), p = x => (x < 0 ? `(${fmt(x)})` : fmt(x));
+    const pinta = () => {
+      const a = +e('a').value, t = e('u').value, u = k => (t === 'd' ? +(k === 0) : +t), y = [+e('y').value], ls = [];
+      for (let k = 0; k < 7; k++) { const v = a * y[k] + u(k); if (k < 3) ls.push(`y(${k + 1}) = ${p(a)} · ${p(+y[k].toFixed(3))} + ${u(k)} = <strong>${fmt(+v.toFixed(3))}</strong>`); y.push(v); }
+      const g0 = document.createElement('div'); g0.dataset.sinal = JSON.stringify({ v: y.map(x => +x.toFixed(2)), o: 0, nome: 'y(k)', de: 0, ate: 7 });
+      sinal(g0); e('g').replaceChildren(g0); e('c').innerHTML = ls.join('<br>');
+    };
+    el.querySelectorAll('select').forEach(x => { x.onchange = pinta; }); pinta();
+  }
+
+  function pinta(el) {
+    [['sinal', sinal], ['fita', fita], ['plano', plano], ['diagrama', diagrama], ['ed1', painelED1]].forEach(([n, f]) => el.querySelectorAll(`[data-${n}]`).forEach(x => { if (!x.firstChild) f(x); }));
+  }
+  g.Figuras = { pinta, iniciar: () => pinta(document) };
 })(window);

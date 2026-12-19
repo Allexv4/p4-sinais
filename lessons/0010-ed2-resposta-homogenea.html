@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ED2: resposta homogênea | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u2-6">
+<main>
+<p class="de">Unidade 2, lição 10. Prova 2, questão 5.</p>
+<h1>ED2: resposta homogênea</h1>
+<p class="alvo">No fim desta lição você acha \(y_o(k)\) a partir de \(y(0)\) e \(y(1)\), com raízes iguais ou diferentes.</p>
+
+<h2>Aquecimento</h2>
+<p>Da lição 9, para \(y(k+2) + 6y(k+1) + 9y(k) = 2u(k)\):</p>
+<div class="mini" data-r="0" data-ok="36 − 36 = 0: raízes iguais." data-no="Δ = a₁² − 4a₀ = 6² − 4·9.">\(\Delta =\)</div>
+<div class="mini" data-r="-3" data-ok="r = −a₁/2 = −6/2." data-no="Com Δ = 0, r = −a₁/2.">A raiz dupla é \(r =\)</div>
+
+<h2>O que entra e o que não entra na conta</h2>
+<p>Como na ED1, \(y = y_o + y_p\) <cite>12-eds2, p. 15</cite>. A resposta homogênea \(y_o\) é o que o sistema faz <strong>com a entrada desligada</strong>, só por causa de \(y(0)\) e \(y(1)\). Então:</p>
+<ul>
+<li>entram \(a_1\), \(a_0\), \(y(0)\) e \(y(1)\);</li>
+<li>não entra nada do lado direito da equação. O número que multiplica \(u\) só serve para \(y_p\).</li>
+</ul>
+
+<h2>A fórmula geral</h2>
+<div class="formula">\[y_o(k) = h(k+1)\,y(1) - a_0\,h(k)\,y(0)\]<p><cite>12-eds2, p. 17</cite></p></div>
+<p>\(h\) é a resposta ao impulso do modelo padrão, da lição 9. O primeiro termo leva o efeito de \(y(1)\) e o segundo, o de \(y(0)\).</p>
+
+<h2>Com raízes iguais</h2>
+<p>Use \(h(k) = (k-1)\,r^{k-2}\) e \(a_0 = r^2\):</p>
+<div class="formula">\[y_o(k) = k\,r^{k-1}\,y(1) - (k-1)\,r^k\,y(0)\]<p><cite>12-eds2, p. 20</cite></p></div>
+<p>Teste: em \(k = 0\) dá \(0 - (-1) \cdot 1 \cdot y(0) = y(0)\), e em \(k = 1\) dá \(1 \cdot r^0 \cdot y(1) - 0 = y(1)\). As duas condições iniciais estão lá dentro.</p>
+<p>Se \(y(0) = 0\), o segundo termo some e fica só \(y_o(k) = y(1)\,k\,r^{k-1}\).</p>
+
+<h2>Um caminho sem decorar fórmula</h2>
+<p>Toda resposta homogênea tem uma destas formas. Escreva a forma e ache os dois números com \(k = 0\) e \(k = 1\):</p>
+<div class="rola"><table>
+<tr><th>raízes</th><th>forma</th><th>\(k = 0\)</th><th>\(k = 1\)</th></tr>
+<tr><td>iguais</td><td>\((M + N k)\,r^k\)</td><td>\(M = y(0)\)</td><td>\((M + N)\,r = y(1)\)</td></tr>
+<tr><td>diferentes</td><td>\(C_1\,r_1^k + C_2\,r_2^k\)</td><td>\(C_1 + C_2 = y(0)\)</td><td>\(C_1 r_1 + C_2 r_2 = y(1)\)</td></tr>
+</table></div>
+<p>É a mesma resposta da fórmula, escrita de outro jeito. O termo com \(k\) na frente é a marca da raiz repetida, como em todo o curso: na convolução de bases iguais, na linha 7 da tabela e na ED1 com a entrada na base do sistema.</p>
+
+<h2>Exemplo resolvido 1: y(0) = 0</h2>
+<p>Obtenha a resposta homogênea de \(y(k+2) + 6y(k+1) + 9y(k) = 5u(k)\), com \(y(0) = 0\) e \(y(1) = 6\).</p>
+<div data-res='["resYo",{"r1":-3,"r2":-3,"y0":0,"y1":6,"b":5}]'></div>
+
+<h2>Exemplo resolvido 2: y(0) diferente de zero</h2>
+<p>Agora \(y(k+2) - 4y(k+1) + 4y(k) = 7u(k)\), com \(y(0) = 3\) e \(y(1) = 10\).</p>
+<div data-res='["resYo",{"r1":2,"r2":2,"y0":3,"y1":10,"b":7}]'></div>
+<p>Pelo outro caminho: \(M = 3\), e \((3 + N) \cdot 2 = 10\) dá \(N = 2\). A mesma resposta em duas linhas.</p>
+
+<h2>O que costuma dar errado</h2>
+<ul>
+<li>Usar o número da entrada no lugar de \(y(1)\).</li>
+<li>Trocar o sinal da raiz: é \(-\frac{a_1}{2}\).</li>
+<li>Escrever \(k\,r^k\) com o número de \(y(1)\) na frente. Com \(y(1)\) na frente, o expoente é \(k-1\).</li>
+<li>Usar \(e^{rk}\). Essa é a forma das equações diferenciais, de tempo contínuo. Aqui a exponencial é \(r^k\).</li>
+</ul>
+<div class="conferir"><p><strong>Conferência.</strong> Calcule \(y(2) = -a_1\,y(1) - a_0\,y(0)\), uma conta só, e compare com as alternativas em \(k = 2\).</p></div>
+
+<h2>Treino</h2>
+<div data-treino="yo"></div>
+<h2>A questão da prova</h2>
+<p>Resolva no papel, e só depois marque.</p>
+<div data-questao="p2q5"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 12-eds2, p. 15 a 20. Nas <a href="https://docs.ufpr.br/~pettres/EXATAS/CM050/01%20Equa%C3%A7%C3%B5es%20de%20diferen%C3%A7as.pdf">notas de Pedro Konzen</a>, a seção 3.1.2 trata das raízes reais duplas, com exemplos.</p>
+<p>Terminou a lição? O próximo passo é a resolução comentada da prova 2 e o simulado. Qualquer dúvida, me chame no chat.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

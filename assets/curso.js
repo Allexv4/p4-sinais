@@ -5,19 +5,29 @@
   const BASE = (document.currentScript && document.currentScript.src || '').replace(/assets\/curso\.js.*$/, '');
 
   const CURSO = [
-    { u: 'Unidade 1', itens: [
-      { id: 'u1-1', n: '1', href: 'lessons/0001-sinal-impulso-e-vetor.html', t: 'Impulsos e vetor', q: 'prova Q5', d: 'Escrever uma soma de impulsos como vetor, com o negrito no lugar certo.', quest: 'p1q5', reforco: true },
-      { id: 'u1-2', n: '2', href: 'lessons/0002-convolucao-de-vetores.html', t: 'Convolução de vetores', q: 'prova Q2', d: 'Calcular (u ∗ h)(k) em um ponto, com a origem em qualquer posição.', quest: 'p1q2', reforco: true },
-      { id: 'u1-3', n: '3', href: 'lessons/0003-convolucao-de-exponenciais.html', t: 'Convolução de exponenciais', q: 'prova Q1', d: 'Convolver aᵏ com aᵏ e saber quando vale a fórmula pronta.', quest: 'p1q1' },
-      { id: 'u1-4', n: '4', href: 'lessons/0004-transformada-z-pela-tabela.html', t: 'Transformada Z pela tabela', q: 'prova Q4', d: 'Entender F(z) e usar as linhas do seno e do cosseno.', quest: 'p1q4' },
-      { id: 'u1-5', n: '5', href: 'lessons/0005-z-inversa-fracoes-parciais.html', t: 'Z inversa: frações parciais', q: 'preparação para a Q3', d: 'Separar F(z)/z em frações simples e voltar para f(k).' },
-      { id: 'u1-6', n: '6', href: 'lessons/0006-z-inversa-raiz-repetida.html', t: 'Z inversa: raiz repetida', q: 'prova Q3', d: 'Calcular B0 e B1 com a derivada e conferir a resposta.', quest: 'p1q3', reforco: true },
-      { id: 'u1-f', n: '', href: 'reference/formulario-u1.html', t: 'Formulário', q: 'para consultar e imprimir' },
-      { id: 'u1-r', n: '', href: 'lessons/0007-resolucao-comentada-u1.html', t: 'Resolução comentada', q: 'as 5 questões da P1' },
-      { id: 'u1-s', n: '', href: 'lessons/0008-simulado-u1.html', t: 'Simulado', q: '5 questões, outros números' }
+    { u: 'Unidade 1, o essencial', itens: [
+      { id: 'u1-1', n: '1', href: 'lessons/0001-impulso-e-convolucao.html', t: 'Impulso, vetor e convolução', q: 'prova 1, Q5 e Q2', d: 'Passar de impulsos para vetor e calcular (u ∗ h)(k) em um ponto.', quest: ['p1q5', 'p1q2'], reforco: true },
+      { id: 'u1-2', n: '2', href: 'lessons/0002-convolucao-de-exponenciais.html', t: 'Convolução de exponenciais', q: 'prova 1, Q1', d: 'Convolver duas exponenciais de mesma base contando os termos da soma.', quest: ['p1q1'] },
+      { id: 'u1-3', n: '3', href: 'lessons/0003-transformada-z-pela-tabela.html', t: 'Transformada Z pela tabela', q: 'prova 1, Q4', d: 'Ler a tabela nos dois sentidos e usar as linhas do seno e do cosseno.', quest: ['p1q4'] },
+      { id: 'u1-4', n: '4', href: 'lessons/0004-z-inversa-fracoes-parciais.html', t: 'Z inversa: frações parciais', q: 'prova 1, Q3', d: 'Voltar de F(z) para f(k), com raízes diferentes e com raiz repetida.', quest: ['p1q3'], reforco: true }
     ] },
-    { u: 'Unidade 2', espera: 'Ainda não criada. Peça quando terminar a unidade 1.' },
-    { u: 'Unidade 3', espera: 'Ainda não criada.' }
+    { u: 'Unidade 2', itens: [
+      { id: 'u2-1', n: '5', href: 'lessons/0005-sistemas-lit-em-serie.html', t: 'Sistemas LIT em série', q: 'prova 2, Q1', d: 'Entender a resposta ao impulso e juntar dois blocos em um.', quest: ['p2q1'] },
+      { id: 'u2-2', n: '6', href: 'lessons/0006-equacoes-a-diferencas.html', t: 'Equações a diferenças', q: 'preparação para Q2 a Q5', d: 'Calcular a saída passo a passo. É também a conferência de todas as outras.' },
+      { id: 'u2-3', n: '7', href: 'lessons/0007-diagrama-de-blocos.html', t: 'Do diagrama para a equação', q: 'prova 2, Q3', d: 'Nomear os fios do delay e escrever a equação entrada-saída.', quest: ['p2q3'], reforco: true },
+      { id: 'u2-4', n: '8', href: 'lessons/0008-ed1-resposta-completa.html', t: 'ED1: resposta completa', q: 'prova 2, Q4', d: 'Somar o efeito da condição inicial e o da entrada, inclusive com a mesma base.', quest: ['p2q4'], reforco: true },
+      { id: 'u2-5', n: '9', href: 'lessons/0009-ed2-resposta-ao-impulso.html', t: 'ED2: resposta ao impulso', q: 'prova 2, Q2', d: 'Das raízes da equação característica até h(k).', quest: ['p2q2'] },
+      { id: 'u2-6', n: '10', href: 'lessons/0010-ed2-resposta-homogenea.html', t: 'ED2: resposta homogênea', q: 'prova 2, Q5', d: 'Usar só as condições iniciais, com raízes iguais.', quest: ['p2q5'] }
+    ] },
+    { u: 'Revisão', itens: [
+      { id: 'u1-f', n: '', href: 'reference/formulario-u1.html', t: 'Formulário da unidade 1', q: 'para consultar e imprimir' },
+      { id: 'u2-f', n: '', href: 'reference/formulario-u2.html', t: 'Formulário da unidade 2', q: 'para consultar e imprimir' },
+      { id: 'u1-r', n: '', href: 'lessons/0011-resolucao-comentada-u1.html', t: 'Resolução comentada da prova 1', q: 'as 5 questões' },
+      { id: 'u2-r', n: '', href: 'lessons/0012-resolucao-comentada-u2.html', t: 'Resolução comentada da prova 2', q: 'as 5 questões' },
+      { id: 'u1-s', n: '', href: 'lessons/0013-simulado-u1.html', t: 'Simulado da unidade 1', q: '5 questões, outros números', sim: 'u1s1' },
+      { id: 'u2-s', n: '', href: 'lessons/0014-simulado-u2.html', t: 'Simulado da unidade 2', q: '5 questões, outros números', sim: 'u2s1' },
+      { id: 'g-s', n: '', href: 'lessons/0015-simulado-geral.html', t: 'Simulado geral', q: '10 questões, as duas unidades misturadas', sim: 'g1' }
+    ] }
   ];
 
   /* ---- progresso (fica só neste navegador) ---- */
@@ -27,19 +37,59 @@
   mem.q = mem.q || {}; mem.t = mem.t || {};
   const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(mem)); } catch (e) { /* sem armazenamento */ } };
 
+  const feita = q => !!(mem.q[q] && mem.q[q].ok), nomeQ = q => 'Q' + q.slice(-1);
+
   /* ---- fórmulas ---- */
+  const tex = () => ({ macros: { '\\sen': '\\operatorname{sen}', '\\Z': '\\mathcal{Z}' }, throwOnError: false, strict: 'ignore' });
+
+  /* parte o LaTeX nos \qquad e \quad\Rightarrow que separam equações (fora de chaves) */
+  function parte(t) {
+    const r = ['']; let f = 0;
+    if (/\\begin/.test(t)) return [t];
+    for (let i = 0; i < t.length; i++) {
+      if (!f && t.startsWith('\\qquad', i)) { r.push(''); i += 5; continue; }
+      if (!f && t.startsWith('\\quad\\Rightarrow', i)) { r.push('\\Rightarrow'); i += 15; continue; }
+      if (t[i] === '{') f++; else if (t[i] === '}') f--;
+      r[r.length - 1] += t[i];
+    }
+    return r.map(x => x.trim()).filter(Boolean);
+  }
+
+  /* Fórmula mais larga que a tela: uma equação por linha; se ainda não couber, letra menor;
+     se precisasse de menos de 70%, quebra depois de um sinal. */
+  function cabe(d) {
+    if (!d.clientWidth || d.dataset.larg === String(d.clientWidth)) return;
+    d.dataset.larg = d.clientWidth; d.style.fontSize = ''; d.classList.remove('quebra');
+    if (d.scrollWidth <= d.clientWidth) return;
+    const orig = d.querySelector('annotation'), ps = orig ? parte(orig.textContent) : [];
+    if (ps.length > 1 && g.katex) {
+      const c = document.createElement('div');
+      c.innerHTML = ps.map(p => g.katex.renderToString(p, { ...tex(), displayMode: true })).join('');
+      const novos = [...c.children]; d.replaceWith(...novos); novos.forEach(observa);
+      return;
+    }
+    const pct = Math.floor(98 * d.clientWidth / d.scrollWidth);
+    if (pct >= 70) { d.style.fontSize = pct + '%'; return; }
+    d.classList.add('quebra');
+    if (d.scrollWidth > d.clientWidth) d.style.fontSize = Math.max(70, Math.floor(98 * d.clientWidth / d.scrollWidth)) + '%';
+  }
+  const olho = g.ResizeObserver && new ResizeObserver(es => requestAnimationFrame(() => es.forEach(e => { if (e.target.isConnected) cabe(e.target); })));
+  const observa = d => { if (olho) olho.observe(d); };
+
   function formulas(el) {
     if (!g.renderMathInElement) return;
     g.renderMathInElement(el, {
-      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }],
-      macros: { '\\sen': '\\operatorname{sen}', '\\Z': '\\mathcal{Z}' }, throwOnError: false, strict: 'ignore'
+      delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }], ...tex()
     });
+    el.querySelectorAll('.katex-display').forEach(observa);
     // cola a pontuação na fórmula, para a vírgula não cair sozinha na linha de baixo
     el.querySelectorAll('.katex').forEach(k => {
       if (k.closest('.katex-display,.junto')) return;
       const q = k.parentNode.childNodes.length === 1 && k.parentNode.tagName === 'SPAN' && !k.parentNode.className ? k.parentNode : k;
       const t = q.nextSibling, m = t && t.nodeType === 3 && t.data.match(/^[.,;:?!)]+/);
       if (!m) return;
+      const base = [...k.querySelectorAll('.katex-html > .katex-base')].pop();
+      if (base) { const x = document.createElement('span'); x.className = 'pont'; x.textContent = m[0]; base.append(x); t.data = t.data.slice(m[0].length); return; }
       const s = document.createElement('span'); s.className = 'junto';
       q.before(s); s.append(q, m[0]); t.data = t.data.slice(m[0].length);
     });
@@ -75,9 +125,9 @@
       h += `<h2>${u.u}</h2>`;
       if (u.espera) { h += `<div class="espera">${u.espera}</div>`; return; }
       h += '<ul>' + u.itens.map(i => {
-        const ok = i.quest && mem.q[i.quest] && mem.q[i.quest].ok;
+        const ok = i.quest && i.quest.every(feita);
         return `<li><a href="${BASE}${i.href}"${i.id === aqui ? ' aria-current="page"' : ''}><span class="n">${i.n}</span>` +
-          `<span>${i.t}<span class="q">${i.q}</span></span>${ok ? '<span class="ok" title="questão da prova resolvida sem ver a resolução">✓</span>' : ''}</a></li>`;
+          `<span>${i.t}<span class="q">${i.q}</span></span>${ok ? '<span class="ok" title="questão da prova resolvida antes de abrir a resolução">✓</span>' : ''}</a></li>`;
       }).join('') + '</ul>';
     });
     nav.innerHTML = h;
@@ -105,9 +155,9 @@
       el.innerHTML = '<ul class="lista-l">' + u.itens.map(i => {
         let s = '', c = '';
         if (i.quest) {
-          const r = mem.q[i.quest];
-          if (r && r.ok) { s = `✓ ${i.q} resolvida`; c = ' ok'; } else s = r && r.tentou ? `${i.q}: tente de novo` : `${i.q}: falta fazer`;
-        }
+          const falta = i.quest.filter(q => !feita(q));
+          if (!falta.length) { s = `✓ ${i.quest.map(nomeQ).join(' e ')}`; c = ' ok'; } else s = `${falta.map(nomeQ).join(' e ')}: ${falta.every(q => mem.q[q] && mem.q[q].tentou) ? 'tente de novo' : 'falta fazer'}`;
+        } else if (i.sim && mem['nota-' + i.sim]) s = `última nota: ${mem['nota-' + i.sim]}`;
         return `<li><a href="${BASE}${i.href}"><span class="n">${i.n}</span><span class="t">${i.t}</span><span class="s${c}">${s}</span>` +
           `<span class="d">${i.d || i.q}${i.reforco ? ' Treino reforçado.' : ''}</span></a></li>`;
       }).join('') + '</ul>';
@@ -119,7 +169,7 @@
     document.querySelectorAll('.mini[data-r]').forEach(el => {
       const r = num(el.dataset.r), tol = el.dataset.tol ? +el.dataset.tol : undefined;
       const enun = el.innerHTML;
-      el.innerHTML = `<span>${enun}</span><input type="text" inputmode="text" aria-label="sua resposta"><button type="button">Conferir</button><span class="ret" aria-live="polite"></span>`;
+      el.innerHTML = `<span>${enun}</span><span class="par"><input type="text" inputmode="text" aria-label="sua resposta"><button type="button">Conferir</button></span><span class="ret" aria-live="polite"></span>`;
       const inp = el.querySelector('input'), ret = el.querySelector('.ret');
       const ver = () => {
         const x = num(inp.value);
@@ -202,7 +252,7 @@
     conta();
     const rel = () => { if (!fim) b('t').textContent = 'Tempo: ' + tempo(); };
     rel(); const tick = setInterval(rel, 1000);
-    b('zera').onclick = () => { delete mem[ch]; salvar(); clearInterval(tick); simulado(el); formulas(el); el.scrollIntoView(); };
+    b('zera').onclick = () => { delete mem[ch]; salvar(); clearInterval(tick); simulado(el); if (g.Figuras) g.Figuras.pinta(el); formulas(el); el.scrollIntoView(); };
     b('fim').onclick = () => {
       const falta = ids.filter(i => !est.r[i]);
       if (falta.length && !b('fim').dataset.certeza) {

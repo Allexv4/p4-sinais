@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulário da unidade 2 | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u2-f">
+<main>
+<p class="de">Unidade 2</p>
+<h1>Formulário da unidade 2</h1>
+<p class="alvo">Tudo o que as cinco questões da prova 2 usam, com a página da apostila. Para imprimir, use Ctrl + P.</p>
+
+<h2>Qual fórmula usar</h2>
+<div class="rola"><table>
+<tr><th>a questão traz</th><th>use</th><th>teste rápido</th></tr>
+<tr><td>dois blocos em série, um deles para todo \(k\)</td><td>\(h = h_1 * h_2\), com \(n\) de 0 a \(\infty\)</td><td>\(h(-1)\) não é zero</td></tr>
+<tr><td>desenho com um D, pede a equação</td><td>\(x(k)\) sai do D, \(x(k+1)\) entra; uma equação por somador</td><td>\(u\) nunca mais adiantado que \(y\)</td></tr>
+<tr><td>\(y(k+1) = a\,y(k) + b\,u(k)\), com \(y(0)\) e entrada</td><td>\(y = y_o + y_p\); compare a base da entrada com \(a\)</td><td>\(k = 0\) dá \(y(0)\); \(k = 1\) pela equação</td></tr>
+<tr><td>\(y(k+2) + \ldots\), pede \(h(k)\)</td><td>raízes, fórmula de \(h\), ajuste da entrada</td><td>com \(b\,u(k+1)\): \(h(0)=0\), \(h(1)=b\)</td></tr>
+<tr><td>\(y(k+2) + \ldots\), pede \(y_o\)</td><td>raízes, e só \(y(0)\) e \(y(1)\)</td><td>\(y(2) = -a_1 y(1) - a_0 y(0)\)</td></tr>
+</table></div>
+
+<h2>Sistemas</h2>
+<div class="rola"><table>
+<tr><th>peça ou ideia</th><th>fórmula</th><th>fonte</th></tr>
+<tr><td>ganho, somador, delay</td><td>\(y = K\,u\); \(\;y = u_1 + u_2\); \(\;y(k) = u(k-1)\)</td><td style="white-space:nowrap">08, p. 2</td></tr>
+<tr><td>sistema LIT</td><td>\(y = u * h\), com \(h\) = saída para \(u = \delta\)</td><td style="white-space:nowrap">08, p. 13</td></tr>
+<tr><td>série (cascata)</td><td>\(h = h_1 * h_2\)</td><td style="white-space:nowrap">08, p. 16</td></tr>
+<tr><td>paralelo</td><td>\(h = h_1 + h_2\)</td><td style="white-space:nowrap">08, p. 17</td></tr>
+<tr><td>parado antes do impulso</td><td>\(h(k) = 0\) para \(k < 0\)</td><td style="white-space:nowrap">08, p. 22</td></tr>
+<tr><td>série geométrica</td><td>\(\sum_{n=0}^{\infty} q^n = \dfrac{1}{1-q}\), \(|q| < 1\)</td><td style="white-space:nowrap">06-TZ, p. 2</td></tr>
+<tr><td>\(a^k\) para todo \(k\), com \(b^k\) para \(k \ge 0\)</td><td>\(\dfrac{1}{1 - b/a}\,a^k\) para todo \(k\)</td><td style="white-space:nowrap">04-conv_d, p. 16</td></tr>
+</table></div>
+
+<h2>Diagrama com um delay</h2>
+<figure><div data-diagrama='{"tipo":"delay","a":"a","b0":"p","b1":"q","fios":true}'></div></figure>
+<div class="formula">\[x(k+1) = a\,x(k) + u(k) \qquad y(k) = p\,x(k) + q\,x(k+1)\]
+\[y(k+1) = a\,y(k) + p\,u(k) + q\,u(k+1)\]<p><cite>12-eds1, p. 7 a 9, e linearidade</cite></p></div>
+<p>Ganho da volta multiplica \(y(k)\). Ligado depois do D traz \(u(k)\). Ligado antes do D traz \(u(k+1)\).</p>
+
+<h2>ED1: \(y(k+1) = a\,y(k) + b\,u(k)\)</h2>
+<div class="rola"><table>
+<tr><th>o quê</th><th>fórmula</th><th>fonte</th></tr>
+<tr><td>resposta ao impulso</td><td>\(h(k) = b\,a^{k-1}\), \(k \ge 1\)</td><td style="white-space:nowrap">12-eds1, p. 2 e 7</td></tr>
+<tr><td>função de transferência</td><td>\(H(z) = \dfrac{b}{z-a}\)</td><td style="white-space:nowrap">12-eds1, p. 6 e 7</td></tr>
+<tr><td>resposta completa</td><td>\(y = y_o + y_p\), \(\;y_o(k) = a^k\,y(0)\), \(\;Y_p = U \cdot H\)</td><td style="white-space:nowrap">12-eds1, p. 5 e 6</td></tr>
+<tr><td>\(u(k) = r^k\), \(r \neq a\)</td><td>\(y_p(k) = \dfrac{b}{r-a}\,(r^k - a^k)\)</td><td>frações parciais</td></tr>
+<tr><td>\(u(k) = a^k\), mesma base</td><td>\(y_p(k) = b\,k\,a^{k-1}\)</td><td>tabela_z, linha 7</td></tr>
+</table></div>
+
+<h2>ED2: \(y(k+2) + a_1\,y(k+1) + a_0\,y(k) = u(k)\)</h2>
+<div class="formula">\[x^2 + a_1 x + a_0 = 0 \qquad \Delta = a_1^2 - 4a_0 \qquad r = \frac{-a_1 \pm \sqrt{\Delta}}{2} \qquad r_1 + r_2 = -a_1, \quad r_1 r_2 = a_0\]<p><cite>12-eds2, p. 3</cite></p></div>
+<div class="rola"><table>
+<tr><th>\(\Delta\)</th><th>\(h(k)\), para \(k \ge 1\)</th><th>resposta homogênea</th></tr>
+<tr><td>positivo</td><td>\(\dfrac{r_1^{k-1} - r_2^{k-1}}{r_1 - r_2}\)</td><td>\(C_1 r_1^k + C_2 r_2^k\)</td></tr>
+<tr><td>zero</td><td>\((k-1)\,r^{k-2}\)</td><td>\(k\,r^{k-1}y(1) - (k-1)\,r^k y(0)\), ou \((M + Nk)\,r^k\)</td></tr>
+<tr><td>negativo</td><td>\(\dfrac{R^{k-1}}{\omega}\,\sen[(k-1)\phi]\)</td><td>só nas listas</td></tr>
+</table></div>
+<p>Fontes: \(h\) em <cite>12-eds2, p. 9</cite>; raízes iguais em <cite>p. 20</cite>. Para qualquer caso, \(y_o(k) = h(k+1)\,y(1) - a_0\,h(k)\,y(0)\) <cite>p. 17</cite>. Os dois números de cada forma saem de \(y(0)\) e \(y(1)\).</p>
+
+<h2>Ajuste da entrada, ED1 e ED2</h2>
+<div class="rola"><table>
+<tr><th>no lugar de \(u(k)\)</th><th>\(h\) vira</th><th>ED2 com raízes diferentes</th><th>fonte</th></tr>
+<tr><td>\(b\,u(k)\)</td><td>\(b\,h(k)\)</td><td>\(\dfrac{b}{r_1-r_2}(r_1^{k-1} - r_2^{k-1})\), \(k \ge 1\)</td><td style="white-space:nowrap">12-eds2, p. 23</td></tr>
+<tr><td>\(b\,u(k+1)\)</td><td>\(b\,h(k+1)\)</td><td>\(\dfrac{b}{r_1-r_2}(r_1^k - r_2^k)\), \(k \ge 0\)</td><td style="white-space:nowrap">12-eds2, p. 23 e 24</td></tr>
+</table></div>
+
+<h2>A conferência que serve para tudo</h2>
+<p>Deixe o termo mais adiantado sozinho, troque \(k\) por 0, 1, 2 e compare os valores com a sua resposta. Para \(h\), use \(u = \delta\) e zeros antes de \(k = 0\).</p>
+
+<h2>Notação da disciplina</h2>
+<div class="rola"><table>
+<tr><th>símbolo</th><th>significado</th></tr>
+<tr><td>\(u,\ y,\ h\)</td><td>entrada, saída, resposta ao impulso</td></tr>
+<tr><td>\(x\)</td><td>estado: o nome que damos à saída do D. Na equação característica, \(x\) é só a incógnita</td></tr>
+<tr><td>\(y_o,\ y_p\)</td><td>resposta homogênea (condições iniciais) e particular (entrada)</td></tr>
+<tr><td>\(H(z)\)</td><td>função de transferência, a transformada Z de \(h\)</td></tr>
+<tr><td>D</td><td>delay: \(y(k) = u(k-1)\)</td></tr>
+<tr><td>\(\delta,\ \sigma\)</td><td>impulso e degrau</td></tr>
+</table></div>
+<div class="rodape"><div class="vizinhas"></div></div>
+</main>
+</body>
+</html>

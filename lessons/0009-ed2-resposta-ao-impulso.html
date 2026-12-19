@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ED2: resposta ao impulso | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u2-5">
+<main>
+<p class="de">Unidade 2, lição 9. Prova 2, questão 2.</p>
+<h1>ED2: resposta ao impulso</h1>
+<p class="alvo">No fim desta lição você vai da equação de segunda ordem até \(h(k)\), passando pelas raízes, com a entrada \(b\,u(k)\) ou \(b\,u(k+1)\).</p>
+
+<h2>Aquecimento</h2>
+<div class="mini" data-r="-7" data-ok="y(2) = −7·1 − 10·0 = −7." data-no="Deixe y(k+2) sozinho: −7y(k+1) − 10y(k). Com k = 0.">Da lição 6: \(y(k+2) + 7y(k+1) + 10y(k) = 0\), com \(y(0) = 0\) e \(y(1) = 1\). Quanto vale \(y(2)\)?</div>
+
+<h2>O modelo padrão e os números que você lê dele</h2>
+<div class="formula">\[y(k+2) + a_1\,y(k+1) + a_0\,y(k) = u(k)\]<p><cite>12-eds2, p. 1</cite></p></div>
+<p>\(a_1\) é o que multiplica \(y(k+1)\) e \(a_0\) é o que multiplica \(y(k)\), <strong>com o sinal que têm do lado esquerdo</strong>. Em \(y(k+2) - 5y(k+1) + 6y(k) = u(k)\), temos \(a_1 = -5\) e \(a_0 = 6\).</p>
+
+<h2>A equação característica</h2>
+<p>Na ED1 a resposta era uma exponencial, \(a^k\). Na ED2 também procuramos exponenciais. Ponha \(y(k) = x^k\) na equação com a entrada desligada: \(x^{k+2} + a_1 x^{k+1} + a_0 x^k = x^k\,(x^2 + a_1 x + a_0)\). Para isso dar zero, o parêntese tem de ser zero:</p>
+<div class="formula">\[x^2 + a_1 x + a_0 = 0 \qquad\qquad x = \frac{-a_1 \pm \sqrt{\Delta}}{2}, \quad \Delta = a_1^2 - 4a_0\]<p><cite>12-eds2, p. 3</cite></p></div>
+<p>Para conferir sem refazer Bhaskara: \(r_1 + r_2 = -a_1\) e \(r_1 \cdot r_2 = a_0\). Se \(a_1\) e \(a_0\) são positivos, as duas raízes são negativas.</p>
+<div class="mini" data-r="-3" data-ok="(x + 3)(x + 4): raízes −3 e −4, com soma −7 e produto 12." data-no="Procure dois números com soma −7 e produto 12.">Maior raiz de \(x^2 + 7x + 12 = 0\):</div>
+
+<h2>As raízes escolhem a fórmula</h2>
+<div class="rola"><table>
+<tr><th>\(\Delta\)</th><th>raízes</th><th>\(h(k)\) do modelo padrão, \(k \ge 1\)</th></tr>
+<tr><td>positivo</td><td>reais diferentes, \(r_1\) e \(r_2\)</td><td>\(\dfrac{r_1^{k-1} - r_2^{k-1}}{r_1 - r_2}\)</td></tr>
+<tr><td>zero</td><td>reais iguais, \(r\)</td><td>\((k-1)\,r^{k-2}\)</td></tr>
+<tr><td>negativo</td><td>complexas, \(\alpha \pm j\omega\)</td><td>\(\dfrac{R^{k-1}}{\omega}\,\sen[(k-1)\phi]\)</td></tr>
+</table></div>
+<p>As três estão em <cite>12-eds2, p. 9</cite>, e \(h(k) = 0\) para \(k \le 0\). A prova cobra as duas primeiras. A terceira só aparece nas listas, com \(R\) e \(\phi\) do ponto \(\alpha + j\omega\).</p>
+<p>O formato já ajuda na múltipla escolha: duas exponenciais, um termo com \(k\), ou um seno. Só o sinal de \(\Delta\) elimina alternativas.</p>
+<p>Olhe o começo: \(h(1) = \frac{1 - 1}{r_1 - r_2} = 0\) e \(h(2) = \frac{r_1 - r_2}{r_1 - r_2} = 1\). O impulso demora dois instantes para sair, porque há dois delays.</p>
+
+<h2>O ajuste da entrada</h2>
+<p>Da lição 6, agora com \(b\) e com o adiantamento:</p>
+<div class="formula">\[b\,u(k):\quad h_y(k) = b\,h(k) \qquad\qquad b\,u(k+1):\quad h_y(k) = b\,h(k+1)\]<p><cite>12-eds2, p. 23 e 24</cite></p></div>
+<p>No segundo caso, \(k-1\) vira \((k+1)-1 = k\):</p>
+\[b\,u(k+1) \quad\Rightarrow\quad h_y(k) = \frac{b}{r_1 - r_2}\,\left(r_1^k - r_2^k\right), \quad k \ge 0\]
+<div class="cuidado"><p><strong>Cuidado com \(r_1 - r_2\) quando as raízes são negativas.</strong> \(-2 - (-5) = -2 + 5 = 3\). Se você chamar de \(r_1\) a maior, a diferença sai sempre positiva.</p></div>
+
+<h2>Exemplo resolvido</h2>
+<p>Obtenha a resposta ao impulso de \(y(k+2) + 7y(k+1) + 10y(k) = 6u(k+1)\).</p>
+<div data-res='["resHED2",{"r1":-2,"r2":-5,"b":6,"adv":1}]'></div>
+
+<div class="conferir"><p><strong>O teste de dois valores.</strong> Com a entrada \(b\,u(k+1)\), a recorrência dá sempre \(h(0) = 0\) e \(h(1) = b\). Com \(b\,u(k)\), dá \(h(1) = 0\) e \(h(2) = b\). Ponha esses valores nas alternativas antes de fazer qualquer raiz.</p></div>
+
+<h2>Treino</h2>
+<div data-treino="hed2"></div>
+<h2>A questão da prova</h2>
+<p>Resolva no papel, e só depois marque.</p>
+<div data-questao="p2q2"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 12-eds2, p. 1 a 9, 23 e 24. Nas <a href="https://docs.ufpr.br/~pettres/EXATAS/CM050/01%20Equa%C3%A7%C3%B5es%20de%20diferen%C3%A7as.pdf">notas de Pedro Konzen</a>, a seção 3.1.1 trata das raízes reais distintas, com outra notação.</p>
+<p>Dúvida em Bhaskara ou nos sinais? Pergunte no chat.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

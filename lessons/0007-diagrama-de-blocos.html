@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do diagrama para a equação | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u2-3">
+<main>
+<p class="de">Unidade 2, lição 7. Prova 2, questão 3.</p>
+<h1>Do diagrama para a equação</h1>
+<p class="alvo">No fim desta lição você olha um desenho com um delay e escreve a equação entre \(y\) e \(u\), sem trocar os instantes.</p>
+
+<h2>Aquecimento</h2>
+<div class="mini" data-r="6" data-ok="O que sai agora é o que entrou um instante antes." data-no="A saída do D em k é a entrada em k − 1.">Em \(k = 3\) entra o valor 6 em um delay. Em \(k = 4\), o que sai dele?</div>
+<div class="mini" data-r="13" data-ok="2·5 + 3·1 = 13." data-no="Use k = 1: y(2) = 2·y(1) + 3·u(1).">Da lição 6: \(y(k+1) = 2y(k) + 3u(k)\), com \(y(1) = 5\) e \(u(1) = 1\). Quanto vale \(y(2)\)?</div>
+
+<h2>O passo que decide tudo: nomear os fios do D</h2>
+<p>A questão inteira depende de dois nomes. Chame de \(x(k)\) o fio que <strong>sai</strong> do D. O fio que <strong>entra</strong> nele carrega o valor que vai sair no próximo instante, então ele é \(x(k+1)\) <cite>08-Sistemas-digital, p. 2; 12-eds1, p. 4</cite>.</p>
+<figure><div data-diagrama='{"tipo":"delay","a":"a","b0":"p","b1":"q","fios":true}'></div>
+<figcaption>Antes do D, \(x(k+1)\). Depois do D, \(x(k)\). Todo fio que nasce de um desses pontos carrega o mesmo valor, até passar por um ganho ou somador.</figcaption></figure>
+<p>\(x\) não é dado da questão. É um nome nosso, que vai sumir no fim.</p>
+
+<h2>Uma equação para cada somador</h2>
+<p>O que sai de um somador é a soma do que chega nele, e cada ganho multiplica o fio em que está:</p>
+<div class="formula">\[\text{somador da entrada:}\quad x(k+1) = a\,x(k) + u(k)\]
+\[\text{somador da saída:}\quad y(k) = p\,x(k) + q\,x(k+1)\]</div>
+<p>Falta eliminar \(x\). Para entender o resultado, veja primeiro um ganho de cada vez.</p>
+
+<h2>Um ganho depois do D</h2>
+<figure><div data-diagrama='{"tipo":"delay","a":"a","b0":"b","fios":true}'></div></figure>
+<p>Aqui \(y(k) = b\,x(k)\). Um instante depois, \(y(k+1) = b\,x(k+1) = b\,[a\,x(k) + u(k)] = a\,[b\,x(k)] + b\,u(k)\). O colchete é \(y(k)\):</p>
+\[y(k+1) = a\,y(k) + b\,u(k)\]
+<p><cite>12-eds1, p. 7 e diagrama (a) da p. 9</cite></p>
+
+<h2>Um ganho antes do D</h2>
+<figure><div data-diagrama='{"tipo":"delay","a":"a","b1":"b","fios":true}'></div></figure>
+<p>Agora \(y(k) = b\,x(k+1)\): o fio foi pego antes do atraso. Um instante depois, \(y(k+1) = b\,x(k+2)\). E \(x(k+2)\) é o somador da entrada com \(k+1\) no lugar de \(k\), ou seja, \(a\,x(k+1) + u(k+1)\). Então \(y(k+1) = a\,[b\,x(k+1)] + b\,u(k+1)\), e o colchete é \(y(k)\):</p>
+\[y(k+1) = a\,y(k) + b\,u(k+1)\]
+<p><cite>12-eds1, p. 8 e diagrama (b) da p. 9, com um ganho b</cite></p>
+
+<h2>Os dois juntos</h2>
+<p>Como o sistema é linear, o desenho com os dois ganhos dá a soma das duas contribuições:</p>
+<div class="formula">\[y(k+1) = a\,y(k) + p\,u(k) + q\,u(k+1)\]<p>com \(p\) ligado depois do D e \(q\) ligado antes do D, como no primeiro desenho</p></div>
+<div class="rola"><table>
+<tr><th>onde o ganho está</th><th>o que ele multiplica na equação</th></tr>
+<tr><td>na volta, da saída do D para o somador da entrada</td><td>\(y(k)\)</td></tr>
+<tr><td>ligado <strong>depois</strong> do D</td><td>\(u(k)\)</td></tr>
+<tr><td>ligado <strong>antes</strong> do D</td><td>\(u(k+1)\)</td></tr>
+</table></div>
+<p>Os nomes dos ganhos mudam de prova para prova, e o desenho pode vir virado. A posição em relação ao D é o que vale.</p>
+
+<h2>Exemplo resolvido</h2>
+<p>Obtenha a equação entrada-saída deste sistema.</p>
+<figure><div data-diagrama='{"tipo":"delay","a":2,"b0":5,"b1":3}'></div></figure>
+<div data-res='["resDiag",{"a":2,"b0":5,"b1":3}]'></div>
+
+<h2>Dois testes rápidos para a múltipla escolha</h2>
+<div class="conferir"><p><strong>1. Quem está mais adiantado?</strong> Um desenho feito com delays só atrasa. Em \(y(k+1) = \ldots\) pode aparecer \(u(k+1)\), nunca \(u(k+2)\).</p>
+<p><strong>2. Há caminho direto?</strong> Se existe um caminho de \(u\) até \(y\) que não passa pelo D, então \(y\) e \(u\) aparecem no mesmo instante: tem de haver um \(u(k+1)\), com os ganhos desse caminho. Sem esse caminho, só \(u(k)\).</p></div>
+<div class="cuidado"><p><strong>O erro mais comum</strong> é chamar a saída do D de \(x(k+1)\). Aí a conta sai certa na forma e com todos os \(u\) um instante adiantados.</p></div>
+
+<h2>Treino</h2>
+<p>Você errou esta questão na prova. Faça os três níveis. No segundo, escreva as duas equações no papel antes de preencher.</p>
+<div data-treino="diagrama"></div>
+<h2>A questão da prova</h2>
+<p>Nomeie os fios no papel, e só depois marque.</p>
+<div data-questao="p2q3"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 08-Sistemas-digital, p. 2 e 5 (blocos e realimentação), e 12-eds1, p. 4 e 7 a 9. A apostila só mostra um ganho por vez; o desenho com os dois sai da soma, por linearidade.</p>
+<p>Se um desenho da lista ou da prova confundir, me mande a foto no chat com os fios que você nomeou.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

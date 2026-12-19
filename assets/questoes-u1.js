@@ -4,11 +4,11 @@
   'use strict';
   const Q = g.Curso.QUESTOES, S = g.Resolve, r = String.raw;
   const final = g.Curso.final;
-  const L = {
-    imp: ['lessons/0001-sinal-impulso-e-vetor.html', 'lição 1, impulsos e vetor'], conv: ['lessons/0002-convolucao-de-vetores.html', 'lição 2, convolução de vetores'],
-    expo: ['lessons/0003-convolucao-de-exponenciais.html', 'lição 3, convolução de exponenciais'], tab: ['lessons/0004-transformada-z-pela-tabela.html', 'lição 4, transformada Z pela tabela'],
-    rep: ['lessons/0006-z-inversa-raiz-repetida.html', 'lição 6, raiz repetida']
-  };
+  const L = g.LICOES = Object.assign(g.LICOES || {}, {
+    imp: ['lessons/0001-impulso-e-convolucao.html', 'lição 1, impulso, vetor e convolução'], conv: ['lessons/0001-impulso-e-convolucao.html#convolucao', 'lição 1, convolução em um ponto'],
+    expo: ['lessons/0002-convolucao-de-exponenciais.html', 'lição 2, convolução de exponenciais'], tab: ['lessons/0003-transformada-z-pela-tabela.html', 'lição 3, transformada Z pela tabela'],
+    rep: ['lessons/0004-z-inversa-fracoes-parciais.html', 'lição 4, Z inversa por frações parciais']
+  });
   const cuidado = h => `<div class="cuidado"><p>${h}</p></div>`;
 
   /* ================= PROVA ================= */

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ED1: resposta completa | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u2-4">
+<main>
+<p class="de">Unidade 2, lição 8. Prova 2, questão 4.</p>
+<h1>ED1: resposta completa</h1>
+<p class="alvo">No fim desta lição você resolve \(y(k+1) = a\,y(k) + b\,u(k)\) com condição inicial e entrada exponencial, inclusive quando a entrada tem a mesma base do sistema.</p>
+
+<h2>Aquecimento</h2>
+<div class="mini" data-r="12" data-ok="z/(z − 2)² vem de k·2ᵏ⁻¹, e 3·2² = 12." data-no="Da lição 4: z/(z − a)² vem de k·aᵏ⁻¹. Aqui a = 2 e k = 3.">Da lição 4: se \(F(z) = \dfrac{z}{(z-2)^2}\), quanto vale \(f(3)\)?</div>
+<div class="mini" data-r="40" data-ok="5·2³ = 40: a cada passo multiplica por 2." data-no="Com a entrada desligada, cada passo multiplica por 2. São três passos a partir de 5.">Da lição 6: \(y(k+1) = 2y(k)\), com \(y(0) = 5\). Quanto vale \(y(3)\)?</div>
+
+<h2>Duas causas, duas partes</h2>
+<p>A saída tem dois motivos para não ser zero: o valor inicial e a entrada. Como o sistema é linear, calculamos o efeito de cada um sozinho e somamos.</p>
+<div class="formula">\[y(k) = y_o(k) + y_p(k)\]<p><cite>12-eds1, p. 5</cite></p></div>
+<div class="rola"><table>
+<tr><th>parte</th><th>entrada</th><th>\(y(0)\)</th><th>fórmula</th></tr>
+<tr><td>\(y_o\), homogênea</td><td>desligada</td><td>o do enunciado</td><td>\(y_o(k) = a^k\,y(0)\)</td></tr>
+<tr><td>\(y_p\), particular</td><td>a do enunciado</td><td>zero</td><td>\(y_p = u * h\)</td></tr>
+</table></div>
+
+<h2>A parte da entrada, com a transformada Z</h2>
+<p>Fazer \(u * h\) pela soma dá trabalho. A transformada Z troca a convolução por um produto <cite>tabela_z, parte II, linha 8</cite>:</p>
+<div class="formula">\[Y_p(z) = U(z) \cdot H(z) \qquad\qquad H(z) = \frac{b}{z-a}\]<p><cite>12-eds1, p. 6 e 7</cite></p></div>
+<p>\(H(z)\) se chama <strong>função de transferência</strong> e é a transformada de \(h\). De onde vem: \(h(k) = b\,a^{k-1}\) é a exponencial \(b\,a^k\) atrasada um instante. Atrasar é multiplicar por \(z^{-1}\) <cite>tabela_z, parte II, linha 4</cite>, e \(z^{-1} \cdot \frac{b\,z}{z-a} = \frac{b}{z-a}\).</p>
+
+<h2>A pergunta que decide</h2>
+<p>Com \(u(k) = r^k\), a linha 6 dá \(U(z) = \frac{z}{z-r}\), e então</p>
+\[Y_p(z) = \frac{b\,z}{(z-r)(z-a)}\]
+<p>Antes de fazer conta, compare: <strong>a base da entrada, \(r\), é igual ao \(a\) do sistema?</strong></p>
+<div class="rola"><table>
+<tr><th>caso</th><th>\(Y_p(z)\)</th><th>\(y_p(k)\)</th><th>como sai</th></tr>
+<tr><td>\(r \neq a\)</td><td>\(\dfrac{b\,z}{(z-r)(z-a)}\)</td><td>\(\dfrac{b}{r-a}\,(r^k - a^k)\)</td><td>frações parciais, caso 1 da lição 4</td></tr>
+<tr><td>\(r = a\)</td><td>\(\dfrac{b\,z}{(z-a)^2}\)</td><td>\(b\,k\,a^{k-1}\)</td><td>linha 7, dividida por \(a\)</td></tr>
+</table></div>
+<p>Por que aparece o \(k\)? A cada passo a entrada injeta exatamente o que o sistema já estava fazendo crescer. É a contagem de termos iguais da lição 2, e o número de termos cresce com \(k\).</p>
+<div class="cuidado"><p><strong>O expoente é \(k-1\), não \(k\).</strong> A linha 7 é \(\frac{az}{(z-a)^2} \leftrightarrow k\,a^k\), com um \(a\) em cima que a sua fração não tem. Dividindo por \(a\): \(\frac{1}{a}\,k\,a^k = k\,a^{k-1}\).</p></div>
+
+<h2>Exemplo resolvido 1: bases diferentes</h2>
+<p>\(y(k+1) = 2y(k) + 6u(k)\), com \(u(k) = 4^k\) para \(k \ge 0\) e \(y(0) = 5\).</p>
+<div data-res='["resED1",{"a":2,"b":6,"y0":5,"r":4}]'></div>
+
+<h2>Exemplo resolvido 2: mesma base</h2>
+<p>\(y(k+1) = 3y(k) + 6u(k)\), com \(u(k) = 3^k\) para \(k \ge 0\) e \(y(0) = 4\).</p>
+<div data-res='["resED1",{"a":3,"b":6,"y0":4,"r":3}]'></div>
+
+<h2>Dois testes que valem a questão</h2>
+<div class="conferir"><p><strong>Teste 1, \(k = 0\).</strong> Toda resposta completa tem de dar o \(y(0)\) do enunciado. Ponha \(k = 0\) em cada alternativa: costuma eliminar quase todas.</p>
+<p><strong>Teste 2, \(k = 1\).</strong> Calcule \(y(1) = a\,y(0) + b\,u(0)\) e compare. Esse pega o expoente trocado.</p></div>
+
+<h2>O que costuma dar errado</h2>
+<ul>
+<li>Calcular só \(y_p\) e esquecer \(y_o\).</li>
+<li>Usar frações parciais simples quando as bases são iguais. Daria uma divisão por zero.</li>
+<li>Com bases diferentes, não juntar os dois termos com \(a^k\), o de \(y_o\) e o de \(y_p\).</li>
+</ul>
+<p>Se a equação trouxer \(u(k+1)\), o método é o mesmo, com \(y_p\) calculada com \(h(k+1)\) e um valor inicial corrigido <cite>12-eds1, p. 8</cite>. Não caiu na prova.</p>
+
+<h2>Treino</h2>
+<p>Você errou esta questão na prova. Passe pelos três níveis; no último, é você quem decide a forma.</p>
+<div data-treino="ed1"></div>
+<h2>A questão da prova</h2>
+<p>Resolva no papel, com os dois testes, e só depois marque. Leia o aviso no fim do enunciado.</p>
+<div data-questao="p2q4"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> 12-eds1, p. 5 a 7, e o exemplo completo das p. 10 a 13.</p>
+<p>Se a sua resposta não bater com a recorrência, me mande as duas no chat.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>

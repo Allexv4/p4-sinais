@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transformada Z pela tabela | Sinais e Sistemas</title>
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+<link rel="stylesheet" href="../assets/estilo.css">
+<script defer src="../assets/katex/katex.min.js"></script>
+<script defer src="../assets/katex/auto-render.min.js"></script>
+<script defer src="../assets/curso.js"></script>
+<script defer src="../assets/figuras.js"></script>
+<script defer src="../assets/resolve-u1.js"></script>
+<script defer src="../assets/resolve-u2.js"></script>
+<script defer src="../assets/treinos.js"></script>
+<script defer src="../assets/treinos-u1.js"></script>
+<script defer src="../assets/treinos-u2.js"></script>
+<script defer src="../assets/questoes-u1.js"></script>
+<script defer src="../assets/questoes-u2.js"></script>
+<script defer src="../assets/questoes-geral.js"></script>
+</head>
+<body data-pagina="u1-3">
+<main>
+<p class="de">Unidade 1, lição 3. Prova 1, questão 4.</p>
+<h1>Transformada Z pela tabela</h1>
+<p class="alvo">No fim desta lição você lê a tabela nos dois sentidos e escreve a transformada Z de \(a^k\,\sen(k\phi)\) calculando α e ω.</p>
+<p>Na unidade 2 a tabela serve para achar a saída de um sistema, e a propriedade da convolução é o motivo.</p>
+
+<h2>O que é a transformada Z</h2>
+<div class="formula">\[F(z) = \sum_{k=0}^{\infty} f(k)\,z^{-k} = f(0) + f(1)z^{-1} + f(2)z^{-2} + \cdots\]<p><cite>06-TZ, p. 1; tabela_z, cabeçalho</cite></p></div>
+<p>Cada valor do sinal é multiplicado por uma potência de \(z\), e o expoente guarda o instante: quem está com \(z^{-2}\) é \(f(2)\). Assim uma lista infinita vira uma fração curta.</p>
+<div class="mini" data-r="7" data-ok="O expoente −3 marca o instante k = 3." data-no="Procure o número que multiplica z elevado a −3.">Se \(F(z) = 4 - z^{-1} + 7z^{-3}\), quanto vale \(f(3)\)?</div>
+
+<h2>As linhas da tabela que a prova usa</h2>
+<p>Compare o seu sinal com a coluna f(k), veja quanto vale cada letra e substitua do outro lado.</p>
+<div class="rola"><table>
+<tr><th>linha</th><th>f(k)</th><th>F(z)</th><th>exemplo</th></tr>
+<tr><td>2</td><td>\(1\)</td><td>\(\dfrac{z}{z-1}\)</td><td>\(5 \;\to\; \dfrac{5z}{z-1}\)</td></tr>
+<tr><td>3</td><td>\(k\)</td><td>\(\dfrac{z}{(z-1)^2}\)</td><td>\(2k \;\to\; \dfrac{2z}{(z-1)^2}\)</td></tr>
+<tr><td>6</td><td>\(a^k\)</td><td>\(\dfrac{z}{z-a}\)</td><td>\((-3)^k \;\to\; \dfrac{z}{z+3}\)</td></tr>
+<tr><td>7</td><td>\(k\,a^k\)</td><td>\(\dfrac{az}{(z-a)^2}\)</td><td>\(k\,2^k \;\to\; \dfrac{2z}{(z-2)^2}\)</td></tr>
+<tr><td>8</td><td>\(a^k\,\sen(k\phi)\)</td><td>\(\dfrac{z\omega}{(z-\alpha)^2 + \omega^2}\)</td><td>abaixo</td></tr>
+<tr><td>9</td><td>\(a^k\cos(k\phi)\)</td><td>\(\dfrac{z(z-\alpha)}{(z-\alpha)^2 + \omega^2}\)</td><td>abaixo</td></tr>
+</table></div>
+<div class="mini" data-r="125" data-ok="Lendo da direita para a esquerda: é 5ᵏ, linha 6, e 5³ = 125." data-no="z/(z − a) vem de aᵏ. Aqui a = 5.">Agora de trás para a frente. Se \(F(z) = \dfrac{z}{z-5}\), quanto vale \(f(3)\)?</div>
+<h3>Três propriedades, na parte II da tabela</h3>
+<div class="rola"><table>
+<tr><th>linha</th><th>fórmula</th><th>para que serve</th></tr>
+<tr><td>1</td><td>\(\Z[a_1 f + a_2 g] = a_1 F + a_2 G\)</td><td>constantes passam direto, e cada pedaço é transformado sozinho</td></tr>
+<tr><td>4</td><td>\(\Z[f(k-n)] = z^{-n}F(z)\)</td><td>atrasar o sinal é multiplicar por \(z^{-1}\) a cada passo (lição 8)</td></tr>
+<tr><td>8</td><td>\(\Z[f * g] = F \cdot G\)</td><td>troca a convolução por um produto (lição 8)</td></tr>
+</table></div>
+
+<h2>O que são α e ω</h2>
+<div class="formula">\[\alpha = a\cos\phi \qquad\qquad \omega = a\,\sen\phi\]<p><cite>tabela_z, linhas 8 e 9; 06-TZ, p. 20</cite></p></div>
+<p>Pense em um ponto a uma distância \(a\) da origem, na direção do ângulo \(\phi\). A distância horizontal leva o cosseno: é o α. A vertical leva o seno: é o ω. Mude os valores e veja:</p>
+<div class="painel" data-plano></div>
+<div class="rola"><table class="num">
+<tr><th>φ</th><th>π/6 (30°)</th><th>π/4 (45°)</th><th>π/3 (60°)</th><th>π/2 (90°)</th></tr>
+<tr><td>sen φ</td><td>0.500</td><td>0.707</td><td>0.866</td><td>1</td></tr>
+<tr><td>cos φ</td><td>0.866</td><td>0.707</td><td>0.500</td><td>0</td></tr>
+</table></div>
+<p>A prova costuma dar esses valores na observação. De 90° a 180° o cosseno fica negativo e o seno repete.</p>
+
+<h2>Linha 8 ou linha 9?</h2>
+<p>O denominador é o mesmo. O numerador se decide olhando \(f(0)\), porque a divisão de \(N(z)\) por \(D(z)\) entrega \(f(0), f(1), \ldots\) <cite>06-TZ, p. 13</cite>:</p>
+<ul>
+<li>\(a^k\,\sen(k\phi)\) começa em \(\sen 0 = 0\). Então em cima não há \(z^2\): o numerador é \(\omega z\).</li>
+<li>\(a^k\cos(k\phi)\) começa em \(\cos 0 = 1\). Então em cima há \(z^2\): o numerador é \(z(z-\alpha)\).</li>
+</ul>
+
+<h2>Exemplo resolvido</h2>
+<p>Obtenha a transformada Z de \(f(k) = (2)^k\,\sen(k\pi/3)\).</p>
+<div data-res='["resSenz",2,60,"sen"]'></div>
+<div class="cuidado"><p><strong>O que costuma dar errado.</strong> Trocar α e ω, esquecer o ω no numerador do seno, usar o numerador do cosseno em um sinal com seno, e escrever \(z + \alpha\) no denominador. Só vira \(z +\) um número quando α é negativo.</p></div>
+
+<h2>Treino</h2>
+<div data-treino="senz"></div>
+<h2>A questão da prova</h2>
+<div data-questao="p1q4"></div>
+
+<div class="rodape">
+<p><strong>Onde está na apostila:</strong> tabela_z, linhas 6 a 9, e 06-TZ, p. 1, 2 e 6. Se seno e cosseno estiverem enferrujados, a <a href="https://pt.khanacademy.org/math/trigonometry/unit-circle-trig-func">unidade de círculo trigonométrico da Khan Academy</a> resolve em português.</p>
+<p>Dúvida em alguma linha da tabela? Pergunte no chat.</p>
+<div class="vizinhas"></div>
+</div>
+</main>
+</body>
+</html>
