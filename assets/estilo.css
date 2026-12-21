@@ -119,6 +119,7 @@ input[type=range]{accent-color:var(--azul);width:min(340px,100%)}
 .alts label{display:flex;gap:12px;align-items:center;padding:8px 12px;border-radius:8px;cursor:pointer;border:1.5px solid transparent;overflow-x:auto}
 .alts label:hover{background:var(--painel)}
 .alts input{width:18px;height:18px;accent-color:var(--azul);flex:0 0 auto;margin:0}
+.alts .vetor .katex{white-space:normal}
 .alts .l{font:600 15px/1 var(--ui);color:var(--suave)}
 .alts li.certa label{border-color:var(--verde);background:var(--verde-claro)}
 .alts li.errada label{border-color:var(--verm);background:var(--verm-claro)}
@@ -166,6 +167,24 @@ figure svg{display:block;width:100%;height:auto}
 .lista-l .s.ok{color:var(--verde)}
 .barra{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--linha);padding:10px 0;display:flex;gap:16px;align-items:center;font:500 15px/1.3 var(--ui);z-index:3}
 .nota-final{font:650 30px/1.2 var(--texto);margin:0 0 4px}
+.contas{margin:14px auto}
+.contas details{border:1.5px solid var(--linha);border-radius:12px;background:#fff}
+.contas details[open]{border-color:#b9c6d6}
+.contas summary{cursor:pointer;padding:14px 20px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;list-style:none}
+.contas summary::-webkit-details-marker{display:none}
+.contas summary::before{content:"+";font:600 18px/1 var(--ui);color:var(--azul);min-width:12px}
+.contas details[open] summary::before{content:"−"}
+.contas .ct{font:650 16px/1.4 var(--ui);color:var(--tinta)}
+.contas .cd{font-size:16px;color:var(--suave)}
+.folha{border-top:1px dashed var(--linha);padding:8px 22px 14px;border-radius:0 0 11px 11px}
+.folha .katex-display{text-align:left;margin:.45em 0}
+.folha .katex-display>.katex{text-align:left}
+.folha .caixa{border:2px solid var(--verde);border-radius:8px;padding:0 14px;width:fit-content;max-width:100%;box-sizing:border-box;margin:.6em 0}
+.folha .caixa .katex-display{margin:.4em 0}
+.folha .conf,.folha .obs,.folha .ver{font:400 14.5px/1.5 var(--ui);margin:8px 0 0}
+.folha .conf{color:var(--verde)}.folha .obs{color:var(--suave)}
+.folha .ver a{color:var(--azul)}
+.abre-todas{margin:6px 0 4px}
 .rodape{margin-top:64px;border-top:1px solid var(--linha);padding-top:18px;font-size:16.5px}
 .vizinhas{display:flex;justify-content:space-between;gap:16px;margin-top:18px;font:600 15px/1.35 var(--ui)}
 
@@ -183,6 +202,7 @@ figure svg{display:block;width:100%;height:auto}
   .questao,.treino,.painel{padding:16px 14px}.trio{grid-template-columns:1fr}
 }
 @media print{
+  .contas details{border:0}.contas summary{padding:6px 0}.folha{border:0;padding:0 0 10px}.folha .ver,.abre-todas{display:none}
   .menu,.abre-menu,.acoes,.vizinhas,.treino,.barra{display:none!important}
   main{margin:0;padding:0}main>*,main>.largo{max-width:none}
   body{font-size:11pt}

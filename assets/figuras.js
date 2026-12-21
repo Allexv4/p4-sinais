@@ -84,25 +84,42 @@
   }
 
   /* Diagramas de blocos: <div data-diagrama='{"tipo":"delay","a":"a","b0":"b0","b1":"b1","fios":true}'></div>
-     tipos: serie, ganho, somador, atraso e delay (o da prova 2, Q3). b0 sai depois do D, b1 sai antes. esp = espelhado. */
+     tipos: serie, ganho, somador, atraso, delay (o da prova 2, Q3) e dois (dois delays, lista 2, Q5). b0 sai depois do D, b1 sai antes. esp = espelhado. */
   const T = '#1a2330', VERDE = '#1d7a46';
   const rot = x => (typeof x === 'number' ? fmt(x) : String(x)), sub = x => rot(x).replace(/^([a-z])(\d)$/, '$1<tspan dy="5" font-size="13">$2</tspan>');
   const txt = (x, y, s, o) => { const c = Object.assign({ a: 'middle', f: 18, w: 600, c: T }, o); return `<text x="${x}" y="${y}" font-size="${c.f}" font-weight="${c.w}" text-anchor="${c.a}" fill="${c.c}">${sub(s)}</text>`; };
   function diagrama(el) {
-    const c = JSON.parse(el.dataset.diagrama), W = c.tipo === 'delay' ? 640 : c.tipo === 'serie' ? 560 : 240, H = c.tipo === 'delay' ? 330 : c.tipo === 'serie' ? 96 : 110;
+    const c = JSON.parse(el.dataset.diagrama), W = c.tipo === 'delay' ? 640 : c.tipo === 'serie' ? 560 : c.tipo === 'dois' ? 700 : 240, H = c.tipo === 'delay' ? 330 : c.tipo === 'serie' ? 96 : c.tipo === 'dois' ? 362 : 110;
     const X = x => (c.esp ? W - x : x), dir = s => (c.esp ? { d: 'e', e: 'd' }[s] || s : s);
     const fio = (...p) => `<polyline points="${p.map(([x, y]) => `${X(x)},${y}`).join(' ')}" fill="none" stroke="${T}" stroke-width="2"/>`;
     const seta = (x, y, s) => { const q = { d: [-11, -5, -11, 5], e: [11, -5, 11, 5], c: [-5, 11, 5, 11], b: [-5, -11, 5, -11] }[dir(s)], z = X(x); return `<polygon points="${z},${y} ${z + q[0]},${y + q[1]} ${z + q[2]},${y + q[3]}" fill="${T}"/>`; };
     const caixa = (x, y, s, w = 64) => `<rect x="${X(x) - w / 2}" y="${y - 24}" width="${w}" height="48" rx="4" fill="#fff" stroke="${T}" stroke-width="2"/>` + txt(X(x), y + 6, s);
     const mais = (x, y) => `<circle cx="${X(x)}" cy="${y}" r="14" fill="#fff" stroke="${T}" stroke-width="2"/><path d="M${X(x) - 7} ${y}h14M${X(x)} ${y - 7}v14" stroke="${T}" stroke-width="2"/>`;
     const no = (x, y) => `<circle cx="${X(x)}" cy="${y}" r="4" fill="${T}"/>`;
-    const tri = (x, y, s) => { const z = X(x), q = { c: `${z - 23},${y + 20} ${z + 23},${y + 20} ${z},${y - 22}`, e: `${z + 20},${y - 23} ${z + 20},${y + 23} ${z - 22},${y}`, d: `${z - 20},${y - 23} ${z - 20},${y + 23} ${z + 22},${y}` }[dir(s)]; return `<polygon points="${q}" fill="#fff" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`; };
+    const tri = (x, y, s) => { const z = X(x), q = { c: `${z - 23},${y + 20} ${z + 23},${y + 20} ${z},${y - 22}`, e: `${z + 20},${y - 23} ${z + 20},${y + 23} ${z - 22},${y}`, d: `${z - 20},${y - 23} ${z - 20},${y + 23} ${z + 22},${y}`, b: `${z - 23},${y - 20} ${z + 23},${y - 20} ${z},${y + 22}` }[dir(s)]; return `<polygon points="${q}" fill="#fff" stroke="${T}" stroke-width="2" stroke-linejoin="round"/>`; };
     const U = { c: COR.azul }; let s = '', diz = '';
     if (c.tipo === 'serie') {
       s = txt(30, 54, 'u', U) + fio([48, 48], [128, 48]) + seta(128, 48, 'd') + caixa(170, 48, 'h1', 84) + fio([212, 48], [308, 48]) + seta(308, 48, 'd') + caixa(350, 48, 'h2', 84) + fio([392, 48], [488, 48]) + seta(488, 48, 'd') + txt(510, 54, 'y');
       diz = 'A entrada u passa pelo bloco h1 e depois pelo bloco h2, e sai y.';
     } else if (c.tipo === 'ganho') { s = txt(26, 60, 'u', U) + fio([44, 54], [98, 54]) + tri(120, 54, 'd') + txt(116, 24, 'K') + fio([142, 54], [194, 54]) + seta(194, 54, 'd') + txt(214, 60, 'y'); diz = 'Ganho K'; }
     else if (c.tipo === 'somador') { s = txt(26, 60, 'u1', U) + fio([44, 54], [106, 54]) + seta(106, 54, 'd') + mais(120, 54) + txt(120, 104, 'u2', U) + fio([120, 90], [120, 69]) + seta(120, 69, 'c') + fio([134, 54], [194, 54]) + seta(194, 54, 'd') + txt(214, 60, 'y'); diz = 'Somador de u1 e u2'; }
+    else if (c.tipo === 'dois') {
+      // u -> somador -> D -> (x2) -> D -> (x1); b1 e b0 sobem para o somador de y; a1 e a0 descem e voltam para a entrada
+      const yM = 190, yT = 50, yB = 330, xS = 130, xA = 360, xB = 590, G = (v, d) => rot(v === undefined ? d : v);
+      s = txt(28, yM + 6, 'u', U) + fio([46, yM], [xS - 14, yM]) + seta(xS - 14, yM, 'd') + mais(xS, yM) +
+        fio([xS + 14, yM], [218, yM]) + seta(218, yM, 'd') + caixa(250, yM, 'D', 60) + fio([280, yM], [438, yM]) + seta(438, yM, 'd') + caixa(470, yM, 'D', 60) + fio([500, yM], [xB, yM]) +
+        fio([xA, yM], [xA, 144]) + seta(xA, 144, 'c') + tri(xA, 122, 'c') + fio([xA, 100], [xA, yT], [xB - 14, yT]) + seta(xB - 14, yT, 'd') +
+        fio([xB, yM], [xB, 144]) + seta(xB, 144, 'c') + tri(xB, 122, 'c') + fio([xB, 100], [xB, yT + 14]) + seta(xB, yT + 14, 'c') + mais(xB, yT) +
+        fio([xB + 14, yT], [660, yT]) + seta(660, yT, 'd') + txt(680, yT + 6, 'y') +
+        fio([xA, yM], [xA, 236]) + seta(xA, 236, 'b') + tri(xA, 258, 'b') + fio([xA, 280], [xA, yB - 14]) + seta(xA, yB - 14, 'b') +
+        fio([xB, yM], [xB, 236]) + seta(xB, 236, 'b') + tri(xB, 258, 'b') + fio([xB, 280], [xB, yB], [xA + 14, yB]) + seta(xA + 14, yB, 'e') + mais(xA, yB) +
+        fio([xA - 14, yB], [xS, yB], [xS, yM + 14]) + seta(xS, yM + 14, 'c') + no(xA, yM) + no(xB, yM) +
+        txt(xA - 30, 130, G(c.b1, 'b1'), { a: 'end' }) + txt(xB + 30, 130, G(c.b0, 'b0'), { a: 'start' }) + txt(xA - 30, 258, G(c.a1, 'a1'), { a: 'end' }) + txt(xB + 30, 258, G(c.a0, 'a0'), { a: 'start' }) +
+        txt(396, yM - 12, 'x2', { w: 500 }) + txt(xB + 14, yM + 6, 'x1', { a: 'start', w: 500 });
+      if (c.fios) s += txt(182, yM + 30, 'x(k+2)', { c: VERDE, f: 16 }) + txt(404, yM + 30, 'x(k+1)', { c: VERDE, f: 16 }) + txt(546, yM + 30, 'x(k)', { c: VERDE, f: 16 });
+      diz = 'A entrada u passa por um somador e por dois delays em seguida. O fio entre os delays se chama x2 e o fio depois do segundo delay se chama x1. ' +
+        `x2 sobe pelo ganho ${G(c.b1, 'b1')} e x1 pelo ganho ${G(c.b0, 'b0')}; os dois são somados e formam y. x2 desce pelo ganho ${G(c.a1, 'a1')} e x1 pelo ganho ${G(c.a0, 'a0')}; os dois são somados e voltam ao somador da entrada.`;
+    }
     else if (c.tipo === 'atraso') { s = txt(26, 60, 'u', U) + fio([44, 54], [92, 54]) + seta(92, 54, 'd') + caixa(120, 54, 'D', 54) + fio([147, 54], [194, 54]) + seta(194, 54, 'd') + txt(214, 60, 'y'); diz = 'Delay'; }
     else {
       const t0 = c.b0 !== undefined, t1 = c.b1 !== undefined, lado = (x, d, a) => ({ x: X(x) + (c.esp ? -d : d), a: (d > 0) !== !!c.esp ? 'start' : 'end' });

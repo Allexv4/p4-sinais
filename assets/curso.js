@@ -24,9 +24,15 @@
       { id: 'u2-f', n: '', href: 'reference/formulario-u2.html', t: 'Formulário da unidade 2', q: 'para consultar e imprimir' },
       { id: 'u1-r', n: '', href: 'lessons/0011-resolucao-comentada-u1.html', t: 'Resolução comentada da prova 1', q: 'as 5 questões' },
       { id: 'u2-r', n: '', href: 'lessons/0012-resolucao-comentada-u2.html', t: 'Resolução comentada da prova 2', q: 'as 5 questões' },
+      { id: 'l1-r', n: '', href: 'lessons/0016-resolucao-comentada-lista-1.html', t: 'Resolução comentada da lista 1', q: 'as 9 questões do teste 1' },
+      { id: 'l2-r', n: '', href: 'lessons/0017-resolucao-comentada-lista-2.html', t: 'Resolução comentada da lista 2', q: 'as 5 questões do teste 2' },
       { id: 'u1-s', n: '', href: 'lessons/0013-simulado-u1.html', t: 'Simulado da unidade 1', q: '5 questões, outros números', sim: 'u1s1' },
       { id: 'u2-s', n: '', href: 'lessons/0014-simulado-u2.html', t: 'Simulado da unidade 2', q: '5 questões, outros números', sim: 'u2s1' },
       { id: 'g-s', n: '', href: 'lessons/0015-simulado-geral.html', t: 'Simulado geral', q: '10 questões, as duas unidades misturadas', sim: 'g1' }
+    ] },
+    { u: 'Só as contas', itens: [
+      { id: 'c-u1', n: '', href: 'lessons/0018-so-as-contas-u1.html', t: 'Unidade 1: só as contas', q: 'prova 1 e lista 1, como escrever na prova' },
+      { id: 'c-u2', n: '', href: 'lessons/0019-so-as-contas-u2.html', t: 'Unidade 2: só as contas', q: 'prova 2 e lista 2, como escrever na prova' }
     ] }
   ];
 
@@ -226,7 +232,7 @@
       if (el.querySelector('.resolucao')) return;
       viu = true;
       const r = document.createElement('div'); r.className = 'resolucao';
-      r.innerHTML = `<h3>Resolução</h3>${q.resolucao}`; el.append(r); formulas(r);
+      r.innerHTML = `<h3>Resolução</h3>${q.resolucao}`; el.append(r); if (g.Figuras) g.Figuras.pinta(r); formulas(r);
       li(q.certa).classList.add('certa'); bt('res').disabled = true;
     };
   }
@@ -270,7 +276,7 @@
         d.className = 'resolucao';
         d.innerHTML = `<p class="retorno ${ok ? 'bom' : 'ruim'}"><strong>${ok ? 'Acertou.' : r ? `Você marcou ${r}; a certa é ${q.certa}.` : `Em branco; a certa é ${q.certa}.`}</strong> ${!ok && r && q.fb && q.fb[r] ? q.fb[r] : ''}</p>` +
           (ok ? '' : `<p>Para rever: <a href="${BASE}${q.licao[0]}">${q.licao[1]}</a>.</p>`) + `<h3>Resolução</h3>${q.resolucao}`;
-        qe.append(d); formulas(d);
+        qe.append(d); if (g.Figuras) g.Figuras.pinta(d); formulas(d);
       });
       b('nota').innerHTML = `<p class="nota-final">${pts} de ${ids.length}</p><p>Tempo: ${tempo()}. ${pts === ids.length ? 'Todas certas.' : 'Cada questão abaixo tem a resolução completa e a lição para rever.'}</p>`;
       b('t').textContent = 'Entregue em ' + tempo(); b('t').parentNode.style.position = 'static';
@@ -279,13 +285,34 @@
     };
   }
 
-  g.Curso = { passo, final, num, igual, formulas, QUESTOES, mem, salvar, BASE };
+  /* ---- só as contas: <div data-contas="p1q1"></div>, dados em assets/so-contas.js ---- */
+  const CONTAS = {};
+  const RES = { p1: 'lessons/0011-resolucao-comentada-u1.html', p2: 'lessons/0012-resolucao-comentada-u2.html', t1: 'lessons/0016-resolucao-comentada-lista-1.html', t2: 'lessons/0017-resolucao-comentada-lista-2.html' };
+  function contas(el) {
+    const id = el.dataset.contas, c = CONTAS[id];
+    if (!c) return;
+    el.classList.add('contas'); el.id = el.id || 'c-' + id;
+    el.innerHTML = `<details><summary><span class="ct">${c.t}</span><span class="cd">${c.dado}</span></summary><div class="folha">` +
+      c.linhas.map((l, j) => (j === c.linhas.length - 1 ? `<div class="caixa">\\[${l}\\]</div>` : `\\[${l}\\]`)).join('') + (c.conf ? `<p class="conf">Conferência: ${c.conf}</p>` : '') + (c.obs ? `<p class="obs">${c.obs}</p>` : '') +
+      `<p class="ver"><a href="${BASE}${RES[id.slice(0, 2)]}#${id}">Resolução comentada desta questão</a></p></div></details>`;
+  }
+  function todasContas(b) {
+    const ds = () => [...document.querySelectorAll('.contas details')];
+    const rot = () => { b.textContent = ds().every(d => d.open) ? 'Fechar todas' : 'Abrir todas'; };
+    b.onclick = () => { const abre = !ds().every(d => d.open); ds().forEach(d => { d.open = abre; }); rot(); };
+    document.addEventListener('toggle', rot, true); rot();
+  }
+
+  g.Curso = { passo, final, num, igual, formulas, QUESTOES, CONTAS, mem, salvar, BASE };
   document.addEventListener('DOMContentLoaded', () => {
     menu(); listas(); minis();
     // exemplo resolvido: <div data-res='["resConv",[2,1],0,[1,3],1,0]'></div>
     document.querySelectorAll('[data-res]').forEach(el => { const [fn, ...a] = JSON.parse(el.dataset.res); el.innerHTML = g.Resolve[fn](...a); });
     document.querySelectorAll('[data-questao]').forEach(questao);
     document.querySelectorAll('[data-simulado]').forEach(simulado);
+    document.querySelectorAll('[data-contas]').forEach(contas);
+    document.querySelectorAll('[data-contas-todas]').forEach(todasContas);
+    g.addEventListener('beforeprint', () => document.querySelectorAll('.contas details').forEach(d => { d.open = true; }));
     if (g.Figuras) g.Figuras.iniciar();
     if (g.Treinos) g.Treinos.iniciar();
     formulas(document.body);
